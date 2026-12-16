@@ -1,0 +1,93 @@
+\clearpage
+\section{Artifact Map and Verification Summary}\label{app:artifact-map}
+
+This appendix maps the results to the programs, certificates, digests, and commands of Companion Release~25 (version 1.0.0 of December 16, 2026), archived in the release repository \nolinkurl{odd-carrier-cover-ratios-ext}. All paths are repository-relative. The repository continues Release~21 version~1.0.1 \cite{Yang2026R21v101} (version DOI \nolinkurl{10.5281/zenodo.25284190}, concept DOI \mbox{\nolinkurl{10.5281/zenodo.25221839}}, superseding version~1.0.0 \cite{Yang2026R21v100} at \nolinkurl{10.5281/zenodo.25221840}) and the Release~20 repository \nolinkurl{odd-carrier-all-strata-assembly} pinned at commit \texttt{0bea9a9} \cite{Yang2026R20}, whose earlier snapshot has version DOI \nolinkurl{10.5281/zenodo.25179277}.
+
+\subsection{Programs and Results}\label{subsec:programs}
+
+The repository contains proof engines and drivers (\nolinkurl{src/}, $3$ Rust and $10$ Python files), frozen certificates (\nolinkurl{data/}, $10$ files and a manifest), a standalone verifier with its test suite (\nolinkurl{verification/}, $2$ files), root metadata, line-ending, and license files, and the manuscript tree (\nolinkurl{paper/}). The Rust engines use no external crates and are compiled into a private temporary directory per run. Table~\ref{tab:artifact-modules} maps each result to the program that computes it.
+
+\begin{table}[!htbp]
+\centering
+\caption{Programs of the release repository and the results they compute or check.}
+\label{tab:artifact-modules}
+\small
+\begin{tabular}{@{}p{70mm}@{\hspace{6pt}}>{\raggedright\arraybackslash}p{70mm}@{}}
+\toprule
+Repository path & Result computed or checked \\
+\midrule
+\nolinkurl{src/n11_k4_ntt.rs} & Degree-$4$ engine for Theorem~\ref{thm:n11-k4} \\
+\nolinkurl{src/prove_n11_k4.py} & Driver for Theorem~\ref{thm:n11-k4} \\
+\nolinkurl{src/n12_k6_ntt.rs} & Engine for Theorem~\ref{thm:n12-k6-k10} at $k = 6$ \\
+\nolinkurl{src/prove_n12_k6.py} & Driver for Theorem~\ref{thm:n12-k6-k10} at $k = 6$ \\
+\nolinkurl{src/n12_k7_to_k10_ntt.rs} & Engine for $7 \le k \le 11$ with $1{,}254$ subcases \\
+\nolinkurl{src/prove_n12_k7_to_k10.py} & Driver for $7 \le k \le 10$ and Remark~\ref{rem:k11-consistency} \\
+\nolinkurl{src/audit_frontier_and_theorems.py} & Table~\ref{tab:feasibility} and identity trials \\
+\nolinkurl{src/verify_parity_adjudication.py} & Remark~\ref{rem:signed-sum-needed}, class partitions, folded channels, Table~\ref{tab:brackets} distances, Theorem~\ref{thm:subgroup} examples \\
+\nolinkurl{src/verify_combinatorial_crosschecks.py} & $K_7$ enumeration, ground-set checks, Section~\ref{subsec:blueprint} shortcut audit \\
+\nolinkurl{src/verify_frontier_v2_sharpenings.py} & Theorem~\ref{thm:shadow-obstructions}(A)--(C) and Remark~\ref{rem:blueprint} \\
+\nolinkurl{src/verify_p17_exceptional_orbits.py} & Theorem~\ref{thm:p17} \\
+\nolinkurl{src/verify_n12_k2_mod11.py} & Lemma~\ref{lem:comp-layer-cancel} and Theorem~\ref{thm:n12-k2} (Method~A, Method~B, toy checks) \\
+\nolinkurl{src/verify_r25_sharp_bounds.py} & Proposition~\ref{prop:degree-indep}, Theorem~\ref{thm:shadow-obstructions}(B)--(C) bounds, Vandermonde order, independent $p = 5$ red-sum regression \\
+\texttt{verification/verify\_release25\_gate.py} & Standalone verifier with no imports from \texttt{src/} \\
+\texttt{verification/test\_release25\_gate.py} & Test suite for the standalone verifier \\
+\texttt{paper/verify\_paper\_numbers.py} & Positional number, table, and mutation gate \\
+\texttt{paper/build\_paper.py} & Reproducible temporary-directory build \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The certificate of Theorem~\ref{thm:n11-k4} is \nolinkurl{data/results_n11_k4.json}. The certificates of Theorem~\ref{thm:n12-k6-k10} are \nolinkurl{data/results_n12_k6.json} and \nolinkurl{data/results_n12_k7_to_k10.json}, and the second also holds the cross-version consistency replay at $k = 11$ (the Rust engine shares roughly $93.1\%$ of its source lines with Release~21 version~1.0.1, so implementation independence is provided by the separate Python ground-set checks and the independent $p = 5$ red-sum regression). The certificate of Theorem~\ref{thm:n12-k2} is \nolinkurl{data/results_n12_k2_mod11.json}. The data of Theorem~\ref{thm:shadow-obstructions} are in \nolinkurl{data/results_frontier_audit_and_theorems.json} and \nolinkurl{data/results_frontier_v2_sharpenings.json}, and those of Theorem~\ref{thm:p17} in \nolinkurl{data/results_p17_exceptional_orbits.json}. The record \nolinkurl{data/results_r25_sharp_bounds.json} stores the $3{,}600$ randomized trials and strict improvement example of Proposition~\ref{prop:degree-indep}, the sharp $(10,1)$ threshold checks ($i \ge 8$ and $i \ge 10$), the $T_{\mathrm{direct}}$ dominance proof and $63$-member witness, the outward-rounded $D_{\mathrm{LOG}} = 10^6$ bracket for $M'(10,2)$, the $25$-case Vandermonde-order check ($1 \le a \le 5$, $2 \le h \le 6$), and the independent $p = 5$ red-sum regression from labeled residual graphs ($6$ slices covering $(11,4)$ at $j \in \{2, 3\}$ and $(12,6)$ at $j = 1$, matching all $18$ frozen channel checksums and confirming that $B^2 S_{\mathrm{class}}$ vanishes for $(6,1)$, $(6,2)$, and $(6,3)$ after restoring $a_4$ and $a_5$). In \nolinkurl{data/results_combinatorial_crosschecks.json}, the field \nolinkurl{n12_k7_shared_poly_equals_d0_d1_unpruned} accompanies Python checks in \nolinkurl{src/verify_combinatorial_crosschecks.py} that verify the capped equality ($e_8 \le 15$) across all $1{,}254$ subcases together with the unpruned subcase count ($210$) and polynomial build for $Y_7$ and $s \in \{1, \dots, 7\}$. The full unpruned $K_7$ shared-polynomial equality across all $1{,}254$ subcases is executed directly by the Rust self-test in \nolinkurl{src/n12_k6_ntt.rs} (lines $3580$--$3589$) and recorded under \nolinkurl{gate2_verify_small.k7_d0_d1_exact_match} in \nolinkurl{data/results_n12_k6.json}. The shortcut of Section~\ref{subsec:blueprint} is the test \texttt{d3\_7cnt~==~35} in \nolinkurl{src/n12_k6_ntt.rs}, and an engine for $(12,5)$ must also test \texttt{d4\_7cnt~==~35}.
+
+\clearpage
+\subsection{Digests}\label{subsec:digests}
+
+The manifest \nolinkurl{data/data_manifest_sha256.json} ($8{,}266$ bytes, SHA-256 \texttt{b59eec39d095d480\allowbreak 43943687e2d87ff1\allowbreak d5392f22984c08bc\allowbreak b85d1a42b2a56574}) records $23$ entries, and Table~\ref{tab:artifact-sha256} lists the certificates and the Rust engines. Each certificate records the digest of its engine under \texttt{rust\_source\_sha256}, and the shipped sources match these digests byte for byte.
+
+\begin{table}[!htbp]
+\centering
+\caption{Certificates in \texttt{data/} and Rust engines in \texttt{src/} with sizes in bytes and SHA-256 digests matching \texttt{data/data\_manifest\_sha256.json}.}
+\label{tab:artifact-sha256}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{70mm}@{\hspace{6pt}}r@{\hspace{8pt}}>{\raggedright\arraybackslash}p{51mm}@{}}
+\toprule
+File & Bytes & SHA-256 digest \\
+\midrule
+\nolinkurl{results_n11_k4.json} & $10{,}235$ & \texttt{ce4207d8aee9fbb999b8bd2dc15f9cbd}\newline\texttt{894e92d7501c20fed74918fbc12ca509} \\ \addlinespace[2.5pt]
+\nolinkurl{results_n12_k6.json} & $10{,}902$ & \texttt{b153464a218360c902953674461bdb7b}\newline\texttt{46e44425e4ba3e9afc543da05bd9cd8e} \\ \addlinespace[2.5pt]
+\nolinkurl{results_n12_k7_to_k10.json} & $55{,}192$ & \texttt{7c58fecd3287de79e8b68c34dbc0bd83}\newline\texttt{14236a452c105504849c55797c171104} \\ \addlinespace[2.5pt]
+\nolinkurl{results_frontier_audit_and_theorems.json} & $8{,}941$ & \texttt{cefb40376c69c07646eec5aba37a4dc9}\newline\texttt{df165fb011868e5cf14b88a9ec911381} \\ \addlinespace[2.5pt]
+\nolinkurl{results_frontier_v2_sharpenings.json} & $20{,}860$ & \texttt{5d316ab20e323ed7cf2c3ca36c76e54d}\newline\texttt{072353e98a2a1362e0f6a28da703ddcf} \\ \addlinespace[2.5pt]
+\nolinkurl{results_p17_exceptional_orbits.json} & $60{,}628$ & \texttt{d09ac34d9257d65f32d8bb5087d35906}\newline\texttt{a448d848c75971f96c8efe4f46faae27} \\ \addlinespace[2.5pt]
+\nolinkurl{results_combinatorial_crosschecks.json} & $12{,}527$ & \texttt{c6e9ceaeb5ba0a21aaee053fabaa3178}\newline\texttt{7054335feded2942f20f296c199f7ae0} \\ \addlinespace[2.5pt]
+\nolinkurl{results_parity_adjudication_repro.json} & $24{,}527$ & \texttt{323e953f1aad3c92f821d514472236ee}\newline\texttt{1b9882309f41c3337a5dd87eb280f3dc} \\ \addlinespace[2.5pt]
+\nolinkurl{results_n12_k2_mod11.json} & $4{,}487$ & \texttt{3e5084e8bc67c9c67ab874e5a647f0ad}\newline\texttt{0fa20dd1115ae5f0b534fa15b66740c8} \\ \addlinespace[2.5pt]
+\nolinkurl{results_r25_sharp_bounds.json} & $11{,}794$ & \texttt{129b09d27cfed39fc5d792c43ff747f0}\newline\texttt{3bb8209ef194df4bcdeb5629e7953e34} \\ \addlinespace[2.5pt]
+\nolinkurl{n11_k4_ntt.rs} & $136{,}007$ & \texttt{e814ad5621a5c83615c1e49b713155b7}\newline\texttt{a4067553460a7d89a2fefee9a60363c1} \\ \addlinespace[2.5pt]
+\nolinkurl{n12_k6_ntt.rs} & $126{,}191$ & \texttt{5c7a0104f8a70ab220529516d6fe5112}\newline\texttt{bb04456c03f544551e548fae77a0746a} \\ \addlinespace[2.5pt]
+\nolinkurl{n12_k7_to_k10_ntt.rs} & $109{,}477$ & \texttt{b75a11ab863481e0f1bd59b95fc2a6e9}\newline\texttt{db8951f1eab19a0344e078ab7ce3b940} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Arithmetic Scope and Replay Boundary}\label{subsec:replay}
+
+No program forms an integer $A(k,m)$ or $A(k,m)/g$ with $m \ge 9$. Isolated blocks with $m \le 8$ are formed explicitly, and every factor with $m \ge 9$ enters through prime-exponent vectors, integer logarithm brackets at $D_{\mathrm{LOG}} \in \{100{,}000, 150{,}000\}$, or residues modulo prime powers. The block $A(1,9) = 3^{256}$ enters the verifier as a modular power. Folded prime-power channel moduli can exceed $A(k,9)$, as the examples $7^{725764}$ at $(11,4)$ and $3^{3154174}$ at $(12,6)$ in Section~\ref{subsec:conventions} show. In the frozen record \nolinkurl{data/results_parity_adjudication_repro.json}, the fields \nolinkurl{floor_log2_A_4_9} and \nolinkurl{floor_log2_A_6_9} store the conservative $D_{\mathrm{LOG}} = 100{,}000$ lower bounds $1{,}407{,}865$ and $1{,}870{,}939$ (the exact floors are $1{,}407{,}867$ and $1{,}870{,}942$).
+
+The standalone verifier checks the manifest digests, recomputes the Gate~1a bit bounds and tail bounds of Theorems~\ref{thm:n11-k4} and~\ref{thm:n12-k6-k10} (and $k = 11$) at both values of $D_{\mathrm{LOG}}$, recomputes the exact $14$-member red-class set at every $k \in \{6, \dots, 11\}$ and checks \textup{(H2)} for every excluded class, checks the $14$ dyadic brackets of Table~\ref{tab:brackets} with exact grid widths $h - \ell = s$, strict interval intersection, and canonical checksum ranges, checks the $1024$-bit consistency $c^d\,\mathrm{frac}(q_{0,\mathrm{trunc}}/T) = k_T + \mathrm{frac}(R_{\mathrm{trunc}}/T)$, verifies the bounds of Lemma~\ref{lem:bit-margins}, checks the consistency of all $66$ channel checksum records modulo $10^9+7$, $2^{61}-1$, and $998244353$, recomputes the $K_7$ literal enumerations on $[12]$, and checks Theorems~\ref{thm:n12-k2} to~\ref{thm:p17} and Proposition~\ref{prop:degree-indep} (including the independent $p = 5$ red-sum regression, the strictness witness members and scan status for Theorem~\ref{thm:shadow-obstructions}(C)(iv)--(v), and live checks of the counterexamples in Remark~\ref{rem:signed-sum-needed} and Section~\ref{subsec:subgroup}). For Theorem~\ref{thm:p17}, the standalone verifier reads the frozen $224$-term polynomial $P_8$ from \nolinkurl{data/results_p17_exceptional_orbits.json} as a gate input and evaluates it along the shifted parameter vectors. Regenerating $P_8$ from scratch requires running \nolinkurl{src/verify_p17_exceptional_orbits.py}. The full residues of the prime-power channels, of several megabytes each, are not stored in the certificates. Reconstructing them bit for bit requires running the three drivers \nolinkurl{src/prove_n11_k4.py}, \nolinkurl{src/prove_n12_k6.py}, and \nolinkurl{src/prove_n12_k7_to_k10.py}, which compile and call the Rust engines.
+
+The engines \nolinkurl{src/n12_k6_ntt.rs} and \nolinkurl{src/n12_k7_to_k10_ntt.rs} evaluate $(11 - r)(10 - r)/2$ in unsigned machine arithmetic at the red class $(11, 0)$, and \nolinkurl{src/n11_k4_ntt.rs} evaluates $t(t-1)/2$ with $t = 10 - r$ at the red class $(10, 0)$. In builds with \texttt{rustc -O} the wrapped factor is multiplied by $0$ and the value is exactly $0$, while builds with overflow checks stop at the subtraction. The sources are kept unchanged so that their digests equal the values \texttt{rust\_source\_sha256} recorded in the certificates.
+
+\subsection{Reproduction Commands}\label{subsec:repro-cmds}
+
+From the repository root, the following commands run the lint check, the standalone verifier with the manuscript scan, its test suite, the $123$-mutation positional and certificate gate, and the reproducible build check without writing cache directories.
+\begin{small}
+\begin{verbatim}
+ruff check --no-cache .
+python -B -X utf8 verification/verify_release25_gate.py --require-pdf
+python -B -m pytest -p no:cacheprovider -v verification/test_release25_gate.py
+python -B -X utf8 paper/verify_paper_numbers.py --mutation-test
+python -B -X utf8 paper/build_paper.py --check-only
+\end{verbatim}
+\end{small}
+The drivers in \nolinkurl{src/} write replay certificates to the system temporary directory unless \texttt{-{}-out} is given, reject optimized execution (\texttt{python -O}), and guard \texttt{-{}-out} with \texttt{os.path.samefile} against overwriting locked files in \nolinkurl{data/}, so a replay leaves the frozen files unchanged. The check command \nolinkurl{paper/build_paper.py} with \texttt{-{}-check-only} leaves the repository tree strictly read-only, rejects \texttt{-{}-log-copy}, verifies \nolinkurl{paper/paper.pdf} byte-for-byte even when \texttt{-{}-skip-lint} is passed, and performs LaTeX compilation and missing-file mutation tests only inside ephemeral system temporary directories validated to lie strictly outside the repository root (rejecting \texttt{-{}-log-copy} targets that alias the repository or output files).

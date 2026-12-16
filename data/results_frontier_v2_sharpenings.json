@@ -1,0 +1,949 @@
+{
+  "schema_version": "1.0",
+  "scope": "independent verification of external-referee n=10 and (12,5) sharpening proposals",
+  "non_materialization": {
+    "rule": "no A(k,m) or A(k,m)/p with m >= 9 formed as an integer",
+    "explicit_products_formed": 45,
+    "forbidden_vectors_guarded": 389
+  },
+  "kruskal_katona_cascade_check": {
+    "n10_r6": {
+      "sizes_checked": 210,
+      "cascade_equals_colex_shadow": true
+    },
+    "n9_r4": {
+      "sizes_checked": 126,
+      "cascade_equals_colex_shadow": true
+    },
+    "n10_r4": {
+      "sizes_checked": 210,
+      "cascade_equals_colex_shadow": true
+    },
+    "n9_r3": {
+      "sizes_checked": 84,
+      "cascade_equals_colex_shadow": true
+    }
+  },
+  "verdicts": {
+    "C2_10_1_every_split": "CONFIRMED",
+    "B6_4B_bit_length_13060": "CONFIRMED",
+    "F11_sunflower_15_and_min4_18": "CONFIRMED",
+    "q_max_tight_10_1_bracket": "CONFIRMED",
+    "C3_10_2_new_modulus": "CONFIRMED (plus family-level dominance over all r2 sectors; e5 can drop to 171424)",
+    "C3_M_prime_10_2_bit_length_76192": "CONFIRMED",
+    "C3_old_residual_counterexamples": "CONFIRMED",
+    "F12_common_q_max": "PARTIAL (common q_max needed: yes; 5^175324 below exact q_max_tight: no)",
+    "C4_12_5_blueprint": "CONFIRMED except max small-class exponent (179,077,972 vs claimed 179,077,764); blueprint only",
+    "P4": "CONFIRMED",
+    "R6": "CONFIRMED",
+    "P2": "CONFIRMED",
+    "P3": "CONFIRMED (numbers; upper bounds are cited theorems)"
+  },
+  "n10_k1": {
+    "t5": {
+      "value": 86093441,
+      "factorization": "7^2 * 191 * 9199",
+      "gcd_with_M_prime": 1
+    },
+    "M_prime_simple_prime_divisors_checked": [
+      47,
+      109,
+      163,
+      409
+    ],
+    "P4_a_5_plus_i_equals_2_pow_minus_2_pow_i_mod_t5": {
+      "i_checked": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "verdict": "CONFIRMED"
+    },
+    "valuation_model_check": {
+      "families_checked": 4,
+      "direct_counting_matches_loss_formula": true,
+      "none_free_pairs": 0
+    },
+    "tight_condition_sum_bound": "7.434e-10 < 1/2",
+    "v3_formula": "v_3 = 6144 - 32 i + 16 one_5 (r2=0, b3=0)",
+    "W0_3pow6144_t5pow126": {
+      "bit_length": 13060,
+      "floor_log2": 13059,
+      "dossier_claim_bits": 13059,
+      "verdict": "REFEREE CORRECTION CONFIRMED (bit length 13,060; floor log2 13,059)"
+    },
+    "q_max_tight": {
+      "log2_reporting": "12654.543604",
+      "bracket_asserted": [
+        12654.476,
+        12654.646
+      ],
+      "bit_length": 12655,
+      "verdict": "CONFIRMED (inside 12654.476..12654.646)"
+    },
+    "pure_3adic_threshold": {
+      "3^7984_lt_qmax": true,
+      "3^7985_gt_qmax": true,
+      "e3_needed": 7985
+    },
+    "e3_le_6144_forces_et_ge": 111,
+    "C2_every_split_preserves_i_ge_63": {
+      "max_v3_over_i_ge_63": 6144,
+      "min_one5_any_4_distinct_4sets": 18,
+      "t5_valuation_bound_for_i_ge_4": 108,
+      "verdict": "CONFIRMED"
+    },
+    "F11_upper5_shadow_minima": {
+      "one_set": 6,
+      "two_sets": 11,
+      "three_sets": 15,
+      "four_sets": 18,
+      "sunflower_1234_1235_1236": 15,
+      "dossier_claim_3_sets_ge_16": "REFUTED (min 15)",
+      "verdict": "CONFIRMED"
+    }
+  },
+  "n10_k2": {
+    "valuation_model_check": {
+      "families_checked": 4,
+      "direct_counting_matches_loss_formula": true,
+      "none_free_pairs": 0
+    },
+    "tight_condition_sum_bound": "0.000e+00 < 1/2",
+    "base_valuations": {
+      "v5_W0": 187392,
+      "v3_W0": 6144
+    },
+    "loss5_formula": "2016 c3 + 2010 f3 + 8128 c2 + 496 c4 + 468 f4 - 120 one_5 (r2=0: 2016 b3 + 468 b4 + 496 i - 120 one_5)",
+    "v3_loss_formula": "128 c2 + 64 c3 + 60 f3 + 32 c4 + 24 f4 - 16 one_5",
+    "M_prime_10_2": {
+      "form": "3^256 * 5^32639 + 4 (never formed)",
+      "log2_N_DLOG_1e6_interval": [
+        "76191.158264",
+        "76191.191159"
+      ],
+      "bit_length": 76192,
+      "dossier_text_claim_bits": 76191,
+      "seat_A_claim_bits": 76192,
+      "409_divides": true,
+      "409_squared_divides": false,
+      "coprime_to_3_5_t5": true,
+      "verdict": "seat A CONFIRMED (76,192); dossier 76,191 is off by one"
+    },
+    "q_max_tight_10_2": {
+      "log2_reporting": "407087.434869",
+      "bit_length": 407088,
+      "floor_log2": 407087,
+      "waveE_conservative_ceiling_convention_bits": 407090,
+      "note": "dossier's 407,090 is a rounded-up D_LOG ceiling; exact value is 2^407087.43"
+    },
+    "moduli_vs_common_exact_q_max": {
+      "R21_5pow175324": {
+        "exceeds_exact_q_max_tight": true,
+        "log2_reporting": "407089.72131",
+        "lower_log2_DLOG_100000": "407088.30208",
+        "minimal_e5_for_same_e3": 175324,
+        "five_adic_cutoff": 12068,
+        "five_adic_cutoff_at_minimal_e5": 12068
+      },
+      "waveE_3pow5472_5pow171590": {
+        "exceeds_exact_q_max_tight": true,
+        "log2_reporting": "407092.55661",
+        "lower_log2_DLOG_100000": "407091.15392",
+        "minimal_e5_for_same_e3": 171588,
+        "five_adic_cutoff": 15802,
+        "five_adic_cutoff_at_minimal_e5": 15804
+      },
+      "seatA_new_3pow5712_5pow171426": {
+        "exceeds_exact_q_max_tight": true,
+        "log2_reporting": "407092.15140",
+        "lower_log2_DLOG_100000": "407090.74944",
+        "minimal_e5_for_same_e3": 171424,
+        "five_adic_cutoff": 15966,
+        "five_adic_cutoff_at_minimal_e5": 15968
+      }
+    },
+    "F12": {
+      "claim_5pow175324_below_waveE_q_max_tight": "REFUTED against the exact q_max_tight (5^175324 = 2^407089.72 > q_max = 2^407087.43); true only against the 407,090 ceiling",
+      "claim_margin_about_2p5_bits_over_q_max_tight": "PARTIAL: Wave E T is +5.12 bits over the exact q_max_tight (+2.5 only vs the 407,090 ceiling)",
+      "R21_modulus_valid_and_minimal_pure_5_power": true,
+      "common_comparison_verdict": "CONFIRMED that a common q_max is needed"
+    },
+    "C3_new_modulus": {
+      "lower_log2_DLOG_100000": "407090.74944",
+      "exceeds_exact_q_max_tight": true,
+      "hilton_milner_nonstar_bound": 75,
+      "hm_family": {
+        "size": 75,
+        "tau": 2,
+        "one5": 126
+      },
+      "min_nonstar_v3_b3_0": {
+        "value": 5712,
+        "argmin_i": [
+          74,
+          75
+        ]
+      },
+      "star_ie_three_channel_survivors_Q_dQ_mult": {
+        "0_0": 1,
+        "1_4": 126,
+        "2_7": 1260,
+        "2_8": 6615
+      },
+      "min_2dQ_minus_Q_over_all_Q_of_size_3": 15,
+      "five_adic_cutoff": 15966,
+      "b3_0_eliminated_i_le": 58,
+      "star_ie_bounds_new": {
+        "max_Q": 17,
+        "max_dQ": 25
+      },
+      "star_ie_bounds_waveE": {
+        "max_Q": 19,
+        "max_dQ": 26
+      },
+      "family_level_dominance_all_r2_sectors": {
+        "tuples_scanned": 3256,
+        "new_only_survivors": 0,
+        "strictness_witness": {
+          "i": 59,
+          "one5": 112,
+          "loss5": 15824,
+          "v3": 6048,
+          "members": [
+            [
+              1,
+              2,
+              5,
+              9
+            ],
+            [
+              2,
+              3,
+              5,
+              9
+            ],
+            [
+              5,
+              6,
+              7,
+              9
+            ],
+            [
+              4,
+              7,
+              8,
+              9
+            ],
+            [
+              3,
+              6,
+              7,
+              9
+            ],
+            [
+              1,
+              2,
+              7,
+              9
+            ],
+            [
+              2,
+              6,
+              7,
+              9
+            ],
+            [
+              0,
+              2,
+              6,
+              9
+            ],
+            [
+              2,
+              4,
+              8,
+              9
+            ],
+            [
+              1,
+              3,
+              6,
+              9
+            ],
+            [
+              0,
+              2,
+              5,
+              9
+            ],
+            [
+              0,
+              1,
+              7,
+              9
+            ],
+            [
+              2,
+              6,
+              8,
+              9
+            ],
+            [
+              5,
+              7,
+              8,
+              9
+            ],
+            [
+              2,
+              3,
+              7,
+              9
+            ],
+            [
+              3,
+              5,
+              7,
+              9
+            ],
+            [
+              1,
+              5,
+              6,
+              9
+            ],
+            [
+              1,
+              2,
+              3,
+              9
+            ],
+            [
+              2,
+              4,
+              6,
+              9
+            ],
+            [
+              0,
+              4,
+              7,
+              9
+            ],
+            [
+              2,
+              3,
+              4,
+              9
+            ],
+            [
+              4,
+              5,
+              7,
+              9
+            ],
+            [
+              2,
+              5,
+              8,
+              9
+            ],
+            [
+              4,
+              6,
+              7,
+              9
+            ],
+            [
+              0,
+              5,
+              6,
+              9
+            ],
+            [
+              1,
+              2,
+              6,
+              9
+            ],
+            [
+              2,
+              4,
+              7,
+              9
+            ],
+            [
+              0,
+              5,
+              7,
+              9
+            ],
+            [
+              4,
+              5,
+              6,
+              9
+            ],
+            [
+              0,
+              2,
+              7,
+              9
+            ],
+            [
+              2,
+              5,
+              7,
+              9
+            ],
+            [
+              4,
+              6,
+              8,
+              9
+            ],
+            [
+              1,
+              6,
+              7,
+              9
+            ],
+            [
+              3,
+              4,
+              7,
+              9
+            ],
+            [
+              0,
+              3,
+              7,
+              9
+            ],
+            [
+              5,
+              6,
+              8,
+              9
+            ],
+            [
+              2,
+              3,
+              6,
+              9
+            ],
+            [
+              3,
+              5,
+              6,
+              9
+            ],
+            [
+              1,
+              6,
+              8,
+              9
+            ],
+            [
+              0,
+              2,
+              3,
+              9
+            ],
+            [
+              0,
+              1,
+              2,
+              9
+            ],
+            [
+              2,
+              4,
+              5,
+              9
+            ],
+            [
+              0,
+              2,
+              4,
+              9
+            ],
+            [
+              0,
+              1,
+              6,
+              9
+            ],
+            [
+              6,
+              7,
+              8,
+              9
+            ],
+            [
+              1,
+              2,
+              8,
+              9
+            ],
+            [
+              1,
+              5,
+              7,
+              9
+            ],
+            [
+              3,
+              4,
+              6,
+              9
+            ],
+            [
+              2,
+              3,
+              8,
+              9
+            ],
+            [
+              0,
+              4,
+              6,
+              9
+            ],
+            [
+              1,
+              2,
+              4,
+              9
+            ],
+            [
+              0,
+              1,
+              5,
+              9
+            ],
+            [
+              2,
+              5,
+              6,
+              9
+            ],
+            [
+              0,
+              6,
+              7,
+              9
+            ],
+            [
+              0,
+              2,
+              8,
+              9
+            ],
+            [
+              1,
+              4,
+              7,
+              9
+            ],
+            [
+              0,
+              7,
+              8,
+              9
+            ],
+            [
+              2,
+              7,
+              8,
+              9
+            ],
+            [
+              1,
+              4,
+              6,
+              9
+            ]
+          ]
+        },
+        "verdict": "survivors(new T) is a strict subset of survivors(Wave E T) at family level"
+      },
+      "further_sharpening": "e5 may be lowered to 171424 (cutoff 15968) at e3 = 5712; exact check",
+      "verdict": "CONFIRMED"
+    },
+    "waveE_benchmarks_and_seat_A_counterexamples": {
+      "maj_3_of_5": {
+        "stats": {
+          "c2": 0,
+          "c3": 0,
+          "f3": 0,
+          "c4": 55,
+          "f4": 0,
+          "one": 126
+        },
+        "tau": 3,
+        "loss5": 12160,
+        "v3": 6400,
+        "survives_waveE_T": false,
+        "survives_new_T": false
+      },
+      "fano_lift": {
+        "stats": {
+          "c2": 0,
+          "c3": 0,
+          "f3": 0,
+          "c4": 49,
+          "f4": 0,
+          "one": 126
+        },
+        "tau": 3,
+        "loss5": 9184,
+        "v3": 6592,
+        "survives_waveE_T": false,
+        "survives_new_T": false
+      },
+      "hilton_milner": {
+        "stats": {
+          "c2": 0,
+          "c3": 0,
+          "f3": 0,
+          "c4": 75,
+          "f4": 0,
+          "one": 126
+        },
+        "tau": 2,
+        "loss5": 22080,
+        "v3": 5760,
+        "survives_waveE_T": true,
+        "survives_new_T": true
+      },
+      "ge2_of_123": {
+        "stats": {
+          "c2": 0,
+          "c3": 0,
+          "f3": 0,
+          "c4": 70,
+          "f4": 0,
+          "one": 126
+        },
+        "tau": 2,
+        "loss5": 19600,
+        "v3": 5920,
+        "survives_waveE_T": true,
+        "survives_new_T": true
+      },
+      "six_triples_01j": {
+        "stats": {
+          "c2": 0,
+          "c3": 6,
+          "f3": 0,
+          "c4": 0,
+          "f4": 27,
+          "one": 56
+        },
+        "tau": 1,
+        "loss5": 18012,
+        "v3": 6008,
+        "survives_waveE_T": true,
+        "survives_new_T": true
+      }
+    },
+    "old_residual_claim": "REFUTED: ge2_of_123 (tau=2, i=70, non-HM, loss 19600) and six_triples_01j (b3=6, loss 18012) survive both moduli",
+    "waveE_cutoff_15802_losses_and_IE_19_26": "CONFIRMED"
+  },
+  "n12_k5_blueprint": {
+    "conventions": "Classes (r, m) exactly as min_vp_rm / class_ub / k_j_bound of prove_n12_k7_to_k10.py, with r extended to 0..11 (t = 11 - r, m = 0..C(t,2)); omitted iff min_vp_rm >= e_p for all p (higher modulus); BIG iff class_ub > floor-log2(lower modulus) - 15000; RED_j iff some p has j*v_p(E) + min_vp_rm < e_p (higher modulus); quotient ceiling ceil((W0_hi - E_lo)/D_LOG) + 2048; graph orbits = unlabeled graphs on t vertices with m edges; e_8 cap = max_p floor((e_p - 1 - min_vp_rm)/v_p(a_8))",
+    "calibration": {
+      "k6_big_orbits": 109177,
+      "k7_big_classes": 10,
+      "k7_big_orbits": 32627,
+      "k6_single_K7_e8_caps_m21_to_28": [
+        118,
+        98,
+        78,
+        58,
+        39,
+        19,
+        -1,
+        -1
+      ]
+    },
+    "v_p_E": {
+      "3": 37313023,
+      "5": 523776,
+      "7": 7296256,
+      "11": 15790720
+    },
+    "local_degrees_hi_lo": [
+      {
+        "3": 2,
+        "5": 4,
+        "7": 3,
+        "11": 1
+      },
+      {
+        "3": 2,
+        "5": 4,
+        "7": 3,
+        "11": 1
+      }
+    ],
+    "both_divide_E4": true,
+    "quotient_ceiling_exponent": 179275708,
+    "quotient_ceiling_matrix_convention": 179275696,
+    "higher_modulus_lower_log2": 179284529,
+    "lower_modulus_lower_log2": 179282494,
+    "q_side_margin_lower_modulus_bits": 6774,
+    "big_classes": [
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        1,
+        14
+      ],
+      [
+        1,
+        15
+      ],
+      [
+        1,
+        16
+      ],
+      [
+        1,
+        17
+      ],
+      [
+        2,
+        19
+      ],
+      [
+        2,
+        20
+      ],
+      [
+        2,
+        21
+      ],
+      [
+        2,
+        22
+      ],
+      [
+        2,
+        23
+      ],
+      [
+        3,
+        25
+      ],
+      [
+        3,
+        26
+      ],
+      [
+        3,
+        27
+      ],
+      [
+        3,
+        28
+      ]
+    ],
+    "big_class_count": 21,
+    "big_graph_orbits": 1003175,
+    "big_graph_orbits_by_r": {
+      "r0": 15951,
+      "r1": 879157,
+      "r2": 108058,
+      "r3": 9
+    },
+    "red_counts_j1_j2_j3": [
+      66,
+      19,
+      2
+    ],
+    "red3_classes": [
+      [
+        10,
+        0
+      ],
+      [
+        11,
+        0
+      ]
+    ],
+    "max_small_class": {
+      "r": 1,
+      "m": 12,
+      "class_ub": 179077972,
+      "seat_A_claim": 179077764,
+      "difference": 208
+    },
+    "s_small_upper_bits_deg4": 179077989,
+    "tail_margin_lower_modulus_bits": 204505,
+    "e8_caps_class_3_25_hi_lo": [
+      {
+        "3": 60,
+        "5": -1,
+        "7": 32,
+        "11": 73
+      },
+      {
+        "3": 60,
+        "5": -1,
+        "7": 32,
+        "11": 73
+      }
+    ],
+    "e8_caps_class_3_28_K8_hi_lo": [
+      {
+        "3": 33,
+        "5": -1,
+        "7": 14,
+        "11": 33
+      },
+      {
+        "3": 33,
+        "5": -1,
+        "7": 14,
+        "11": 33
+      }
+    ],
+    "K8_nonempty_Y7_forces_D3": 35,
+    "d3_7cnt_warning": {
+      "Z_alone_kills_triangles_4cliques": [
+        35,
+        34
+      ],
+      "configs_41_39": 35,
+      "configs_41_38": 1190,
+      "41_39_iff_D_is_complement_of_excluded_triangle": true,
+      "k6_cap_class_3_25": 39,
+      "k5_cap_class_3_25": 73,
+      "verdict": "CONFIRMED (k = 6 cap 39 < 41 excludes; k = 5 cap 73 >= 41 admits)"
+    },
+    "status": "VERIFIED BLUEPRINT, NOT A CERTIFICATE (no residues computed)"
+  },
+  "seat_b": {
+    "R6_moebius_kernel_correction": {
+      "checks": [
+        {
+          "ground": 6,
+          "lower": 2,
+          "upper": 3,
+          "middle_pairs": true,
+          "exact_match": true,
+          "kernels_with_dual_form_checked": 21
+        },
+        {
+          "ground": 8,
+          "lower": 2,
+          "upper": 4,
+          "middle_pairs": true,
+          "exact_match": true,
+          "kernels_with_dual_form_checked": 28
+        },
+        {
+          "ground": 7,
+          "lower": 2,
+          "upper": 3,
+          "middle_pairs": false,
+          "exact_match": true,
+          "kernels_with_dual_form_checked": 28
+        },
+        {
+          "ground": 7,
+          "lower": 3,
+          "upper": 4,
+          "middle_pairs": false,
+          "exact_match": true,
+          "kernels_with_dual_form_checked": 56
+        }
+      ],
+      "verdict": "CONFIRMED (identity exact; inner sums also equal the Theorem 4A dual form)"
+    },
+    "P2_downset_inclusion_exclusion": {
+      "checks": [
+        {
+          "ground": 6,
+          "uniformity": 2,
+          "intersecting_families": 192,
+          "maximal_families": 26,
+          "exact_match": true
+        },
+        {
+          "ground": 6,
+          "uniformity": 3,
+          "intersecting_families": 59049,
+          "maximal_families": 1024,
+          "exact_match": true
+        },
+        {
+          "ground": 7,
+          "uniformity": 2,
+          "intersecting_families": 456,
+          "maximal_families": 42,
+          "exact_match": true
+        }
+      ],
+      "verdict": "CONFIRMED"
+    },
+    "P3_hm_type_numbers": {
+      "cross_intersecting_bound_8_3": 47,
+      "cross_intersecting_bruteforce_small": {
+        "n5_k2": 8,
+        "n6_k2": 10,
+        "n6_k3": 20
+      },
+      "tau2_total_47_plus_28": 75,
+      "HM_10_4": 75,
+      "HK_non_HM_nontrivial_bound_10_4": 70,
+      "HK_bound_attained_by_ge2_of_123": true,
+      "HM_7_3_exhaustive": 13,
+      "hypotheses": "47: Hilton-Milner cross-intersecting theorem for nonempty cross-intersecting k-families, n >= 2k (n=8, k=3); 75: Hilton-Milner, n > 2k (n=10, k=4); 70: Han-Kohayakawa bound for non-trivial intersecting k-families not contained in a Hilton-Milner family, n >= 2k+1 (n=10, k=4); upper bounds are cited theorems, numbers/extremal attainment and small analogs verified here",
+      "verdict": "CONFIRMED"
+    }
+  },
+  "timings_sec": {
+    "kk": 0.003,
+    "n10_k1": 0.966,
+    "n10_k2": 2.972,
+    "n12_k5": 0.883,
+    "seat_b": 62.194
+  },
+  "elapsed_sec": 67.018
+}

@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "target": "D_{12}(2) not in Z (O_{2,12})",
+  "pair": [
+    12,
+    2
+  ],
+  "orbit_notation": "O_{2,12}",
+  "prime_modulus": 11,
+  "proved_D12_2_not_in_Z": true,
+  "homonym_firewall_aligned": true,
+  "non_materialization_compliant": true,
+  "arithmetic": {
+    "a_m_mod_11": {
+      "2": 1,
+      "3": 9,
+      "4": 9,
+      "5": 3,
+      "6": 1,
+      "7": 9,
+      "8": 9,
+      "9": 3,
+      "10": 1,
+      "11": 9
+    },
+    "w_m_mod_11": {
+      "2": 0,
+      "3": 8,
+      "4": 8,
+      "5": 2,
+      "6": 0,
+      "7": 8,
+      "8": 8,
+      "9": 2,
+      "10": 0,
+      "11": 8
+    },
+    "vanishing_layers": [
+      2,
+      6,
+      10
+    ],
+    "a7_plus_w5_mod_11": 0,
+    "w5_over_a7_mod_11": 10,
+    "a11_mod_121": 9,
+    "a11_plus_24_mod_121": 33,
+    "gcd_a11_24": 3,
+    "m_prime_mod_121": 11,
+    "v11_m_prime": 1,
+    "d_act_mod_11": 4
+  },
+  "method_a_independence_polynomial": {
+    "orbit_counts": {
+      "3": {
+        "all": 20,
+        "self_intersecting": 5,
+        "through_inf": 5,
+        "avoiding_inf": 0
+      },
+      "4": {
+        "all": 45,
+        "self_intersecting": 25,
+        "through_inf": 15,
+        "avoiding_inf": 10
+      },
+      "5": {
+        "all": 72,
+        "self_intersecting": 67,
+        "through_inf": 30,
+        "avoiding_inf": 37
+      }
+    },
+    "non_si_5_orbits_count": 5,
+    "non_si_5_orbits_contain_no_si_lower_orbit": true,
+    "all_layer_2_to_10_orbits_have_size_11": true,
+    "inf_only_lower_configs": 1048576,
+    "inf_only_nonzero_poly_evals": 955908,
+    "inf_only_sum_mod_11": 6,
+    "one_avoiding_inf_lower_configs": 10,
+    "one_avoiding_inf_nonzero_poly_evals": 10,
+    "one_avoiding_inf_sum_mod_11": 8,
+    "total_lower_configs": 1048586,
+    "total_nonzero_poly_evals": 955918,
+    "memoized_graph_states": 16504,
+    "d_inact_mod_11": 3
+  },
+  "method_b_centered_orbit_cancellation": {
+    "centered_5_orbits_count": 30,
+    "inf_lower_3_4_orbits_count": 20,
+    "avoiding_inf_lower_4_5_orbits_count": 47,
+    "max_avoiding_inf_subset_size": 12,
+    "total_avoiding_inf_compatible_subsets": 775427,
+    "configs_by_avoiding_inf_size": {
+      "0": 1,
+      "1": 47,
+      "2": 755,
+      "3": 6190,
+      "4": 29895,
+      "5": 90257,
+      "6": 173807,
+      "7": 212930,
+      "8": 162805,
+      "9": 75115,
+      "10": 20143,
+      "11": 3172,
+      "12": 310
+    },
+    "residue_mod_11_by_avoiding_inf_size": {
+      "0": 3,
+      "1": 0,
+      "2": 8,
+      "3": 4,
+      "4": 3,
+      "5": 5,
+      "6": 2,
+      "7": 10,
+      "8": 8,
+      "9": 7,
+      "10": 7,
+      "11": 5,
+      "12": 7
+    },
+    "d_inact_mod_11": 3
+  },
+  "conclusion": {
+    "d_inact_mod_11": 3,
+    "d_act_mod_11": 4,
+    "delta_mod_11": 10,
+    "methods_agree": true,
+    "divides_m_prime": true,
+    "m_prime_divides_delta": false
+  },
+  "toy_sanity_checks": {
+    "n4_p3_all_a2_trials": [
+      {
+        "a2": 0,
+        "d_inact_mod_3": 2
+      },
+      {
+        "a2": 1,
+        "d_inact_mod_3": 1
+      },
+      {
+        "a2": 2,
+        "d_inact_mod_3": 0
+      }
+    ],
+    "n6_p5_cancellation_lemma_trials": [
+      {
+        "a2": 0,
+        "a3": 1,
+        "a4": 1,
+        "d_inact_mod_5": 0
+      },
+      {
+        "a2": 4,
+        "a3": 1,
+        "a4": 2,
+        "d_inact_mod_5": 0
+      },
+      {
+        "a2": 3,
+        "a3": 1,
+        "a4": 3,
+        "d_inact_mod_5": 0
+      },
+      {
+        "a2": 2,
+        "a3": 1,
+        "a4": 4,
+        "d_inact_mod_5": 0
+      }
+    ],
+    "n6_p5_general_w3_zero_trials": [
+      {
+        "a2": 0,
+        "a3": 1,
+        "a4": 3,
+        "d_inact_mod_5": 3
+      },
+      {
+        "a2": 1,
+        "a3": 1,
+        "a4": 4,
+        "d_inact_mod_5": 4
+      },
+      {
+        "a2": 4,
+        "a3": 1,
+        "a4": 3,
+        "d_inact_mod_5": 4
+      },
+      {
+        "a2": 3,
+        "a3": 1,
+        "a4": 1,
+        "d_inact_mod_5": 3
+      }
+    ],
+    "n5_p5_all_layers_trials": [
+      {
+        "a2": 4,
+        "a3": 2,
+        "d_inact_mod_5": 4
+      },
+      {
+        "a2": 0,
+        "a3": 4,
+        "d_inact_mod_5": 1
+      },
+      {
+        "a2": 0,
+        "a3": 3,
+        "d_inact_mod_5": 4
+      },
+      {
+        "a2": 2,
+        "a3": 1,
+        "d_inact_mod_5": 1
+      },
+      {
+        "a2": 3,
+        "a3": 4,
+        "d_inact_mod_5": 1
+      }
+    ],
+    "abstract_conflict_graph_ip_checks": 120,
+    "abstract_conflict_graph_ip_nonzero": 61,
+    "all_exact_match": true
+  }
+}

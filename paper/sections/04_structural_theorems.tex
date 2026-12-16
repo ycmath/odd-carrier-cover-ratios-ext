@@ -1,0 +1,124 @@
+\section{Shadow Identities, Obstructions at Arity Ten, and Shift Subgroups}\label{sec:structural}
+
+\subsection{Shadow Duality and the Obstructions at Arity Ten}\label{subsec:shadow}
+
+For a finite relation between sets $\mathcal{L}$ and $\mathcal{H}$, write $\partial^+(A) \subseteq \mathcal{H}$ for the elements related to some member of $A \subseteq \mathcal{L}$ and $\partial^-(Q) \subseteq \mathcal{L}$ for the elements related to some member of $Q \subseteq \mathcal{H}$. At arity $10$ we write $t_5 = 2a_5 - 1$ for the weight of a free complementary pair of $5$-sets, and group the intersecting families in $d_{\mathrm{inact}}(10,k)$ by the inclusion-minimal members of $\mathcal{F}_2 \cup \mathcal{F}_3 \cup \mathcal{F}_4$, called \emph{generators}, summing over all optional lower-layer supersets. For a generator family, let $c_s$ ($s \in \{2, 3, 4\}$) count the generators of size $s$, let $f_s$ ($s \in \{3, 4\}$) count the \emph{free supersets} of size $s$ properly containing a smaller generator (each contributing $1 + w_s = a_s$ while blocking its complementary $(10 - s)$-set), and let $\mathrm{one}_5$ count the $5$-sets in the upper shadow of the generators (equivalently, the complementary pairs of $5$-sets with exactly one free member; no pair has both members blocked). The \emph{grouped contribution} of a generator family has $p$-adic loss relative to $W_0(10,k)$ given by
+\begin{equation}\label{eq:lp-grouped}
+\begin{split}
+  L_p &= v_p(a_8)\,c_2 + v_p(a_7)\,c_3 + \bigl(v_p(a_7) - v_p(a_3)\bigr)\,f_3 \\
+      &\quad + v_p(a_6)\,c_4 + \bigl(v_p(a_6) - v_p(a_4)\bigr)\,f_4 - v_p(a_5)\,\mathrm{one}_5.
+\end{split}
+\end{equation}
+In the sector $r_2 = 0$, $\mathcal{F}_3 = \emptyset$ (so $c_2 = c_3 = f_3 = f_4 = 0$), write $i = c_4 = |\mathcal{F}_4|$ and $h = \mathrm{one}_5$. At widths $k \in \{1, 2\}$, where $v_3(a_5) = 16$, $v_3(a_6) = 32$, and $v_3(W_0(10,k)) = 6144$, formula~\eqref{eq:lp-grouped} gives the $3$-adic valuation
+\begin{equation}\label{eq:v3-model}
+  v_3 = 6144 - 32\,i + 16\,\mathrm{one}_5.
+\end{equation}
+Here grouped and individual lower-family contributions coincide because no optional lower-layer supersets exist.
+
+\begin{theorem}[Shadow identities and obstructions at arity ten]\label{thm:shadow-obstructions}
+The following hold.
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=2.2em,itemsep=3pt]
+\item \emph{Shadow duality and inclusion-exclusion.} For every finite relation between $\mathcal{L}$ and $\mathcal{H}$ and all elements $w, a, b$ of a unital commutative ring (with the convention $0^0 = 1$),
+\begin{equation}\label{eq:shadow-duality}
+  \sum_{A \subseteq \mathcal{L}} w^{|A|} a^{|\partial^+(A)|} b^{|\mathcal{H}| - |\partial^+(A)|}
+  = \sum_{Q \subseteq \mathcal{H}} (b - a)^{|Q|} a^{|\mathcal{H}| - |Q|} (1 + w)^{|\mathcal{L}| - |\partial^-(Q)|}.
+\end{equation}
+Let $\mathcal{L}$ be a family of $s$-subsets of $[n]$, let $\mathcal{L}_K = \{X \in \mathcal{L} : K \subseteq X\}$, and let $f$ be any function on nonempty subfamilies taking values in an abelian group. Then
+\begin{equation}\label{eq:kernel-ie}
+  \sum_{\substack{\emptyset \ne \mathcal{A} \subseteq \mathcal{L} \\ \bigcap \mathcal{A} \ne \emptyset}} f(\mathcal{A})
+  = \sum_{\substack{\emptyset \ne K \subseteq [n] \\ |K| \le s}} (-1)^{|K|+1} \sum_{\emptyset \ne \mathcal{A} \subseteq \mathcal{L}_K} f(\mathcal{A}),
+\end{equation}
+while the sum of the star sums $\sum_{v \in [n]} \sum_{\emptyset \ne \mathcal{A} \subseteq \mathcal{L}_{\{v\}}} f(\mathcal{A})$ counts each $\mathcal{A}$ exactly $|\bigcap \mathcal{A}|$ times. If $\mathfrak{M}$ is the set of maximal intersecting subfamilies of a finite family of sets and $f$ is any function on subfamilies taking values in an abelian group, then
+\begin{equation}\label{eq:downset-ie}
+  \sum_{\mathcal{A}\ \text{intersecting}} f(\mathcal{A})
+  = \sum_{\emptyset \ne \mathfrak{M}' \subseteq \mathfrak{M}} (-1)^{|\mathfrak{M}'|+1} \sum_{\mathcal{A} \subseteq \bigcap \mathfrak{M}'} f(\mathcal{A}).
+\end{equation}
+\item \emph{Sharp obstructions at $(10,1)$.} One has $M'(10,1) = 3^{256} + 20$ of $406$ bits, $t_5 = 2 \cdot 3^{16} - 1 = 86{,}093{,}441 = 7^2 \cdot 191 \cdot 9199$, $\gcd(M'(10,1), t_5) = 1$, and $Q = q_{\max,\mathrm{tight}}(10,1) = \lfloor 2 W_0(10,1) / M'(10,1) \rfloor$ of $12{,}655$ bits with $\log_2 Q \in (12{,}654.476,\; 12{,}654.646)$. Fix an integer $0 \le i \le 84$ and an intersecting family $\mathcal{F}$ of $i$ four-sets in the sector $r_2 = 0$, $\mathcal{F}_3 = \emptyset$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item The normalized contribution of $\mathcal{F}$ is nonzero modulo every two-channel modulus $T = 3^{e_3} t_5^{e_t} > Q$ if and only if $i \ge 8$.
+\item The normalized contribution of $\mathcal{F}$ is nonzero modulo every integer modulus $T > Q$ (and equivalently modulo every integer modulus $T > Q$ coprime to $M'(10,1)$) if and only if $i \ge 10$.
+\end{enumerate}
+If $e_t = 0$, every family of this sector is nonzero modulo $3^{e_3} > Q$.
+\item \emph{Combined moduli at $(10,2)$.} One has $M'(10,2) = 3^{256} \cdot 5^{32639} + 4$ of $76{,}192$ bits, divisible by $409$ and coprime to $3$, $5$, and $2a_5 - 1$, and $q_{\max,\mathrm{tight}}(10,2) \le 2^{407087.435}$. The modulus $T_{\mathrm{new}} = 3^{5712} \cdot 5^{171426}$ satisfies $\log_2 T_{\mathrm{new}} \ge 407{,}090.749$ at $D_{\mathrm{LOG}} = 100{,}000$, and the following hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item Every non-star family in the sector $r_2 = 0$, $\mathcal{F}_3 = \emptyset$ vanishes modulo $3^{5712}$.
+\item In the $3$-channel evaluation of the star sector by~\eqref{eq:shadow-duality}, the terms nonzero modulo $3^{5712}$ are exactly the four weighted cases $(|Q|, |\partial^- Q|, \mu)$ with multiplicity $\mu$ given by $(0, 0, 1)$, $(1, 4, 126)$, $(2, 7, 1260)$, and $(2, 8, 6615)$.
+\item A generator family vanishes modulo $5^{171426}$ when its grouped $5$-adic loss $L_5$ relative to $W_0(10,2)$ is at most $15{,}966$. Every family with $r_2 = 0$, $\mathcal{F}_3 = \emptyset$, and $i \le 58$ vanishes modulo $5^{171426}$, and the nonzero terms of the $5$-channel star evaluation satisfy $|Q| \le 17$ and $|\partial^- Q| \le 25$.
+\item Every generator family whose grouped contribution is nonzero modulo $T_{\mathrm{new}}$ is nonzero modulo $T_{\mathrm{mix}} = 3^{5472} \cdot 5^{171590}$, and some family is nonzero modulo $T_{\mathrm{mix}}$ and zero modulo $T_{\mathrm{new}}$.
+\item The modulus $T_{\mathrm{direct}} = 3^{6000} \cdot 5^{171228}$ satisfies $T_{\mathrm{direct}} > q_{\max,\mathrm{tight}}(10,2)$ (while $3^{6000} \cdot 5^{171227}$ does not) and has $5$-adic cutoff $16{,}164$. Every generator family whose grouped contribution is nonzero modulo $T_{\mathrm{direct}}$ is nonzero modulo $T_{\mathrm{new}}$, and an explicit $63$-member star family is nonzero modulo $T_{\mathrm{new}}$ and zero modulo $T_{\mathrm{direct}}$. In the star evaluation of~\eqref{eq:shadow-duality}, the nonzero $3$-channel terms modulo $3^{6000}$ satisfy $|Q| \le 16$ and $|\partial^- Q| \le 24$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(A) Expand $b^{|\mathcal{H}| - |\partial^+(A)|} = \sum_{Q \subseteq \mathcal{H} \setminus \partial^+(A)} (b-a)^{|Q|} a^{|\mathcal{H}| - |\partial^+(A)| - |Q|}$. The left side of~\eqref{eq:shadow-duality} becomes $\sum_{Q \subseteq \mathcal{H}} (b-a)^{|Q|} a^{|\mathcal{H}| - |Q|} \sum_{A} w^{|A|}$, where $A$ runs over the subsets of $\mathcal{L}$ with $\partial^+(A) \cap Q = \emptyset$. These are exactly the subsets of $\mathcal{L} \setminus \partial^-(Q)$, and their weights sum to $(1+w)^{|\mathcal{L}| - |\partial^-(Q)|}$. For~\eqref{eq:kernel-ie}, a nonempty subfamily $\mathcal{A}$ lies in $\mathcal{L}_K$ exactly when $K \subseteq \bigcap \mathcal{A}$, which forces $|K| \le s$. Its coefficient on the right is $\sum_{\emptyset \ne K \subseteq \bigcap \mathcal{A}} (-1)^{|K|+1}$, which equals $1$ when $\bigcap \mathcal{A} \ne \emptyset$ and $0$ otherwise. The same count with $|K| = 1$ only gives the multiplicity $|\bigcap \mathcal{A}|$ of the star sums. For~\eqref{eq:downset-ie}, every intersecting subfamily lies in a maximal one, so the intersecting subfamilies form the union of the power sets $2^{\mathcal{M}}$ for $\mathcal{M} \in \mathfrak{M}$, and $\bigcap_{\mathcal{M} \in \mathfrak{M}'} 2^{\mathcal{M}} = 2^{\bigcap \mathfrak{M}'}$. Inclusion-exclusion over this union gives~\eqref{eq:downset-ie}.
+
+(B) At $k = 1$ one has $a_m = 3^{2^{m-1}}$, so $e_{(1)} = a_9 = 3^{256}$, $\gcd(e_{(1)}, 10) = 1$, $M'(10,1) = 3^{256} + 20$, and $W_0(10,1) = 3^{6144} t_5^{126}$. Since $2 \cdot 3^{16} \equiv 1 \pmod{t_5}$, one has $2^{16}(3^{256} + 20) \equiv 1 + 20 \cdot 2^{16} = 1{,}310{,}721 \pmod{t_5}$, which is coprime to $7 \cdot 191 \cdot 9199$. Because $w_4 = 3^8 - 1 = 6560 = 2^5 \cdot 5 \cdot 41$, the exact normalized contribution of $\mathcal{F}$ with $i = |\mathcal{F}_4|$ and $h = \mathrm{one}_5$ is
+\[
+  F(i, h) = 6560^i\, J(i, h), \qquad J(i, h) = 3^{6144 - 32i + 16h}\, t_5^{126 - h} = W_0(10,1)\, 3^{-32i}\!\left(\frac{3^{16}}{t_5}\right)^h.
+\]
+Here $\gcd(6560, 3 t_5) = 1$, and $\gcd(6560, M'(10,1)) = 1$ since $M'(10,1)$ is odd and satisfies $3^{256} + 20 \equiv 21 \pmod{5}$ and $3^{256} + 20 \equiv (3^8)^{32} + 20 \equiv 21 \pmod{41}$. Thus $J(i, h)$ is the largest divisor of $F(i, h)$ of the form $3^{e_3} t_5^{e_t}$, and $\gcd(F(i, h), M'(10,1)) = 1$. Since $3^{16} / t_5 < 1$ and $6560 < 3^{32}$, both $J(i, h)$ and $F(i, h)$ strictly decrease in $i$ and in $h$. Passing to complementary $6$-subsets and applying the Kruskal--Katona theorem \cite{Kruskal1963,Katona1968} gives $\kappa_6(i) \le h$, where $\kappa_6$ is nondecreasing, and each $4$-set lies in $6$ five-sets, giving $h \le \min(6i, 126)$. For~(i), one has $\kappa_6(8) = 26$, and exact evaluation shows $J(8, 26) < Q < J(7, 42)$ (specifically, $J(8, 26)$ has $12{,}628$ bits against $12{,}655$ bits for $Q$, while $t_5 < 2 \cdot 3^{16}$ and $3^{32} > 2^{43}$ give $J(7, 42) > W_0(10,1)\, 3^{-224} 2^{-42} > 2 W_0(10,1) / 3^{256} > Q$). If $i \ge 8$, then $J(i, h) \le J(8, 26) < Q$, so no $T = 3^{e_3} t_5^{e_t} > Q$ divides $F(i, h)$. If $i \le 7$, then $h \le 42$ and $T = J(i, h) \ge J(7, 42) > Q$ divides $F(i, h)$ (and is coprime to $M'(10,1)$). For~(ii), one has $\kappa_6(10) = 33$, and exact integer division gives $\lfloor Q / F(10, 33) \rfloor = 399$ and $\lfloor F(9, 54) / Q \rfloor = 336$, so $F(10, 33) < Q < F(9, 54)$. If $i \ge 10$, then $0 < F(i, h) \le F(10, 33) < Q$, so no integer $T > Q$ divides $F(i, h)$. If $i \le 9$, then $h \le 54$ and choosing $T = F(i, h) \ge F(9, 54) > Q$ yields an integer modulus coprime to $M'(10,1)$ dividing $F(i, h)$. If $e_t = 0$, then $3^{7984} < Q < 3^{7985}$ forces $e_3 \ge 7985$, while~\eqref{eq:v3-model} gives $v_3 \le 7488$ throughout the sector.
+
+(C) At $k = 2$ one has $e_{(2)} = A(2,9) = 3^{256} \cdot 5^{32640}$, $\gcd(e_{(2)}, 10) = 5$, $c = 4$, and $M'(10,2) = 3^{256} \cdot 5^{32639} + 4$. Integer logarithm brackets at $D_{\mathrm{LOG}} = 10^6$ give $\log_2(3^{256} \cdot 5^{32639}) \in [76{,}191.158264,\; 76{,}191.191159]$, and rounding outward (with $\log_2(1 + 4 \cdot 3^{-256} 5^{-32639}) < 10^{-20000}$) gives $\log_2 M'(10,2) \in [76{,}191.158,\; 76{,}191.192]$. Direct reduction gives $409 \mid M'(10,2)$ and $409^2 \nmid M'(10,2)$. For~(i), a non-star intersecting family of $4$-subsets of $[10]$ has at most $\binom{9}{3} - \binom{5}{3} + 1 = 75$ members \cite{HiltonMilner1967}. Passing to complements, $\mathrm{one}_5$ is the size of the $5$-shadow of $i$ six-sets, which is at least $\kappa_6(i)$, and $\min_{0 \le i \le 75} (6144 - 32\,i + 16\,\kappa_6(i)) = 5712$, attained at $i \in \{74, 75\}$. For~(ii), the star at a center $v$ has $\mathcal{L}$ equal to the $84$ four-sets through $v$ and $\mathcal{H}$ equal to the $126$ complementary pairs, each represented by its member through $v$. The term of~\eqref{eq:shadow-duality} indexed by $Q$ has $3$-adic valuation $5472 + 32\,|\partial^- Q| - 16\,|Q|$, so it is nonzero modulo $3^{5712}$ exactly when $2|\partial^- Q| - |Q| < 15$. Identifying the members of $\mathcal{H}$ with $4$-subsets of the $9$ non-central points and $\partial^-$ with the lower shadow, the Kruskal--Katona theorem gives $2|\partial^- Q| - |Q| \ge 15$ for every $Q$ with $|Q| \ge 3$, with equality at $|Q| \in \{3, 5\}$. The surviving cases are therefore the four listed, with multiplicities $1$, $126$, $1260$, and $\binom{126}{2} - 1260 = 6615$. For multi-element kernels $|K| \in \{2, 3, 4\}$ in~\eqref{eq:kernel-ie}, the same calculation gives minimum $3$-adic valuation $6{,}144 > 5{,}712$, so all overlap terms vanish modulo $3^{5712}$.
+
+For~(iii)--(v), at $k = 2$ one has $v_3(W_0(10,2)) = 6{,}144$ and $v_5(W_0(10,2)) = 187{,}392$, with $(v_3(a_m))_{m=2}^8 = (2, 4, 8, 16, 32, 64, 128)$ and $(v_5(a_m))_{m=2}^8 = (1, 6, 28, 120, 496, 2016, 8128)$. Substituting into~\eqref{eq:lp-grouped} gives the grouped losses
+\begin{align*}
+  V &= 6144 - v_3 = 128\,c_2 + 64\,c_3 + 60\,f_3 + 32\,c_4 + 24\,f_4 - 16\,\mathrm{one}_5, \\
+  L_5 &= 187{,}392 - v_5 = 8128\,c_2 + 2016\,c_3 + 2010\,f_3 + 496\,c_4 + 468\,f_4 - 120\,\mathrm{one}_5.
+\end{align*}
+When $c_2 = 0$ (so $f_3 = 0$), writing $r = c_3$, $f = f_4$, $u = c_4 + f_4$, and $h = \mathrm{one}_5$ yields $V = 64\,r + 32\,u - 8\,f - 16\,h$ and $L_5 = 2016\,r + 496\,u - 28\,f - 120\,h$. Eliminating $h$ produces the exact grouped-valuation identity
+\begin{equation}\label{eq:grouped-val-id}
+  L_5 - \frac{15}{2}\,V = 1536\,r + 256\,u + 32\,f.
+\end{equation}
+For~(iii), a grouped contribution vanishes modulo $5^{171426}$ when $L_5 \le 187{,}392 - 171{,}426 = 15{,}966$. The Kruskal--Katona bound on $\mathrm{one}_5$ gives $L_5 \le 15{,}966$ for every family with $c_2 = c_3 = 0$ and $i \le 58$, every generator family with $c_2 \ge 1$ has $f_3 \ge 8$, $f_4 \ge 28$, and $\mathrm{one}_5 \le 126$, hence $L_5 \ge 8128 + 8 \cdot 2010 + 28 \cdot 468 - 126 \cdot 120 = 22{,}192 > 15{,}966$, and the same valuation count bounds the surviving $5$-channel star terms by $160{,}848 + 496\,|\partial^- Q| - 120\,|Q| < 171{,}426$. For~(iv), a generator family nonzero modulo $T_{\mathrm{new}}$ and zero modulo $T_{\mathrm{mix}}$ would satisfy $5{,}472 \le v_3 < 5{,}712$ (so $433 \le V \le 672$) and $L_5 \le 15{,}802$. Scanning the bounded relaxation of all $3{,}256$ nonnegative integer tuples $(c_2, c_3, f_3, c_4, f_4)$ satisfying the Kruskal--Katona constraints $f_3 \ge \kappa_8(c_2)$ and $f_4 \ge \kappa_7(c_3 + f_3)$ together with the positive-coefficient bound $L_5 - \frac{15}{2} V \le 15{,}802 - \frac{15}{2} \cdot 433$, over all $\kappa_6(c_4 + f_4) \le \mathrm{one}_5 \le 126$, finds $0$ surviving tuples. Every actual generator family belongs to this relaxation, so no such family exists. The family with $i = 59$ and $\mathrm{one}_5 = 112$ has $L_5 = 15{,}824$ and $v_3 = 6{,}048$, so it is nonzero modulo $5^{171590}$ and zero modulo both channels of $T_{\mathrm{new}}$.
+
+For~(v), canceling common powers of $3$ and $5$ against $W_0(10,2)$ and $N = 3^{256} \cdot 5^{32639}$, exact integer arithmetic verifies $3^{112} \cdot 5^{16475} > 2 t_5^{126}$, so $T_{\mathrm{direct}} > 2 W_0(10,2)/N > q_{\max,\mathrm{tight}}(10,2)$, whereas $3^{112} \cdot 5^{16474} < 2 t_5^{126}$ (and direct comparison against $q_{\max,\mathrm{tight}}(10,2)$ fails at $e_5 = 171{,}227$). The $5$-adic cutoff is $187{,}392 - 171{,}228 = 16{,}164$. Suppose a generator family vanishes modulo $T_{\mathrm{new}}$ and survives modulo $T_{\mathrm{direct}}$. Then $L_5 \le 15{,}966$ (forcing $c_2 = 0$, since $c_2 \ge 1$ gives $L_5 \ge 22{,}192$) and $v_3 < 6{,}000$, so $V > 144$. Since $8 \mid V$, we have $V \ge 152$. By~\eqref{eq:grouped-val-id}, $256(u + 6r) \le 1536\,r + 256\,u + 32\,f = L_5 - \frac{15}{2} V \le 15{,}966 - 1{,}140 = 14{,}826$, giving $u + 6r \le 57$. Kruskal--Katona yields $f \ge \kappa_7(r)$ (so $u \ge \kappa_7(r)$) and $h \ge \kappa_6(u)$. Exact evaluation over all integer pairs $(r, u)$ with $r \ge 0$, $u + 6r \le 57$, and $u \ge \kappa_7(r)$ gives
+\[
+  \max\bigl(64\,r + 32\,u - 8\,\kappa_7(r) - 16\,\kappa_6(u)\bigr) = 120 < 152,
+\]
+a contradiction. For strictness, take a full star of $84$ four-sets through a fixed vertex and delete $21$ of the $28$ members containing a second fixed vertex. The $56$ remaining members avoiding the second vertex already cover every $5$-set through the first vertex, giving $i = 63$, $h = 126$, $v_3 = 6{,}144$, and $L_5 = 16{,}128$, which survives $T_{\mathrm{new}}$ and vanishes modulo $T_{\mathrm{direct}}$. Finally, in the $3$-channel star evaluation, $5472 + 32\,|\partial^- Q| - 16\,|Q| < 6{,}000$ combined with $|\partial^- Q| \ge \kappa_4(|Q|)$ yields $|Q| \le 16$ and $|\partial^- Q| \le 24$.
+\end{proof}
+
+Table~\ref{tab:n10-k2-moduli} compares $T_{\mathrm{new}}$ and $T_{\mathrm{direct}}$ with the pure $5$-power modulus of \cite[Open Problem~5.2]{Yang2026R21v101} and with $T_{\mathrm{mix}}$ against the common ceiling $q_{\max,\mathrm{tight}}(10,2) \le 2^{407087.435}$. Margins of $1$ to $5$ bits suffice for the uniqueness of a residue modulo $T$ in the criterion of \cite[Proposition~2.5]{Yang2026R21v101}. At $e_3 = 5712$ the exponent $e_5$ can be lowered to $171{,}424$, which raises the $5$-adic cutoff to $15{,}968$ and keeps $T > q_{\max,\mathrm{tight}}(10,2)$. Moving from $T_{\mathrm{new}}$ to $T_{\mathrm{direct}}$ strengthens grouped-family elimination while introducing a $3$-channel dual-star cost tradeoff, since the surviving $3$-channel star range grows from the $4$ cases with $|Q| \le 2$ to $(|Q|, |\partial^- Q|) \le (16, 24)$. Family-level dominance therefore does not by itself establish faster aggregate evaluation.
+
+\begin{table}[!htbp]
+\centering
+\caption{Moduli for $(10,2)$ against the common ceiling $q_{\max,\mathrm{tight}}(10,2) \le 2^{407087.435}$. Logarithms and margins are computed at high precision and rounded down (accounting for the $1.402$-bit gap above the $D_{\mathrm{LOG}} = 100{,}000$ bracket $407{,}090.749$ of Theorem~\ref{thm:shadow-obstructions}(C)), the cutoff is the largest grouped $5$-adic loss relative to $W_0(10,2)$ annihilated, and the last column lists the $5$-channel star bound $(|Q|, |\partial^- Q|)$.}
+\label{tab:n10-k2-moduli}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Modulus $T$ & $\log_2 T \ge$ & Margin (bits) & $5$-adic cutoff & $5$-ch.\ star bound \\
+\midrule
+$5^{175324}$ & $407{,}089.721$ & $2.28$ & $12{,}068$ & none \\
+$T_{\mathrm{mix}} = 3^{5472} \cdot 5^{171590}$ & $407{,}092.556$ & $5.12$ & $15{,}802$ & $(19, 26)$ \\
+$T_{\mathrm{new}} = 3^{5712} \cdot 5^{171426}$ & $407{,}092.151$ & $4.71$ & $15{,}966$ & $(17, 25)$ \\
+$T_{\mathrm{direct}} = 3^{6000} \cdot 5^{171228}$ & $407{,}088.878$ & $1.44$ & $16{,}164$ & $(17, 25)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Residual families at $(10,2)$]\label{rem:n10-k2-residual}
+Three explicit generator families remain nonzero modulo $T_{\mathrm{new}}$ and modulo $T_{\mathrm{direct}}$. The family of all $4$-sets containing at least two of $\{1, 2, 3\}$ has cover number $2$, $i = 70$, $\mathrm{one}_5 = 126$, and loss $19{,}600$, and $70$ is the Han--Kohayakawa bound for intersecting families contained in neither a star nor a Hilton--Milner family \cite{HanKohayakawa2017}. The six triples $\{0, 1, j\}$ with $2 \le j \le 7$ give $c_3 = 6$, $f_4 = 27$, $c_4 = 0$, $\mathrm{one}_5 = 56$, and grouped loss $L_5 = 18{,}012$. By contrast, the individual lower family alone (omitting the $27$ optional $4$-set supersets, hence dropping the factor $a_4^{27}$ with $v_5(a_4^{27}) = 756$) has $5$-adic loss $18{,}768$. The Hilton--Milner family has $i = 75$ and loss $22{,}080$. Closing $(10,2)$ under a direct modulus therefore requires the sector $c_3 \ge 1$ and a classification of the families with cover number $2$ and $59 \le i \le 70$.
+\end{remark}
+
+\begin{remark}[Arithmetic and combinatorics at $(10,1)$]\label{rem:n10-k1-split}
+Modulo $M'(10,1)$ one has $a_9 \equiv -20$, and modulo $t_5$ one has $a_{5+i} \equiv 2^{-2^i}$ for $0 \le i \le 4$. Working modulo $M'(10,1)$ directly therefore removes the arithmetic part of the obstruction in Theorem~\ref{thm:shadow-obstructions}(B), and the remaining difficulty is the bivariate shadow enumerator $\sum_{A \subseteq \binom{[9]}{3}} w^{|A|} x^{|\partial^+ A|}$ together with the non-star sectors. This enumerator does not depend on $k$.
+\end{remark}
+
+\subsection{Subgroup Completeness for Shift Operators}\label{subsec:subgroup}
+
+\begin{theorem}[Subgroup completeness]\label{thm:subgroup}
+Let $R$ be a unital commutative ring, let $M$ be an $R$-module, let $S \colon M \to M$ be an $R$-linear automorphism of finite order $N$, and let $W \subseteq M$ be an $R$-submodule with $S(W) \subseteq W$. For every $L \in M$, the set $G_L = \{ g \in \langle S \rangle : (g - I)L \in W \}$ is a subgroup of $\langle S \rangle$. Consequently, for every integer $t \ge 0$,
+\[
+  (S^t - I)L \in W \iff (S^{\gcd(t, N)} - I)L \in W,
+\]
+and for all integers $J \ge 0$ and $m$ with $\gcd(m, \operatorname{ord}(S^{2^J})) = 1$, one has $(S^{m 2^J} - I)L \in W \iff (S^{2^J} - I)L \in W$.
+\end{theorem}
+
+\begin{proof}
+Since $S$ has finite order, $S(W) \subseteq W$ implies $g(W) = W$ for every $g \in \langle S \rangle$. Clearly $I \in G_L$. For $g, h \in G_L$, one has $(gh - I)L = g(h - I)L + (g - I)L \in g(W) + W = W$ and $(g^{-1} - I)L = -g^{-1}(g - I)L \in W$. Hence $G_L$ is a subgroup, namely the stabilizer of the coset $L + W$ in $M/W$. In the cyclic group $\langle S \rangle$ one has $\langle S^t \rangle = \langle S^{\gcd(t, N)} \rangle$, so $S^t \in G_L$ if and only if $S^{\gcd(t,N)} \in G_L$. The last statement follows because $S^{m 2^J}$ generates $\langle S^{2^J} \rangle$ when $\gcd(m, \operatorname{ord}(S^{2^J})) = 1$.
+\end{proof}
+
+Both hypotheses are needed. Over $\mathbb{F}_5$, the rotation $S = \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\bigr)$, the vector $L = (2, 2)^T$, and the line $W = \mathbb{F}_5 e_1$, which is not $S$-invariant, give $(S - I)L = e_1 \in W$ and $(S^3 - I)L = e_2 \notin W$. For the cyclic shift $S$ of order $3$ on $\mathbb{F}_p^3$ with $W = \mathbb{F}_p (1, 1, 1)^T$ and $L = e_1$, one has $(S^3 - I)L = 0 \in W$ and $(S - I)L \notin W$, so the coprimality condition cannot be dropped for $m = 3$ and $J = 0$. When $S = I + \delta$ is the $2$-Sylow Vandermonde shift of dimension $h \ge 2$ (with $\delta e_1 = 0$ and $\delta e_j = e_{j-1}$ for $2 \le j \le h$) over $\mathbb{Z}/2^a\mathbb{Z}$ ($a \ge 1$) with the invariant line $W = \mathbb{Z}/2^a\mathbb{Z} \cdot e_1$ of \cite[Theorem~1.2]{Yang2026R21v101}, we have $v_2\bigl(\binom{2^r}{j}\bigr) = r - v_2(j)$ whenever $1 \le j \le \min(h - 1, 2^r)$, while $\delta^h = 0$. Consequently $(I + \delta)^{2^r} \equiv I \pmod{2^a}$ holds if and only if $r \ge a + \lfloor \log_2(h - 1) \rfloor$, so the exact order of $S$ is $N = 2^{a + \lfloor \log_2(h - 1) \rfloor}$. For example, at $a = 4$ and $h = 5$ the order is $N = 64$, with $((I + \delta)^{16} - I)e_5 = (12, 0, 8, 0, 0)^T \notin W$ and $((I + \delta)^{32} - I)e_5 = (8, 0, 0, 0, 0)^T \in W$. Because $N$ remains a power of $2$, every shift $t$ is equivalent to $2^{\min(v_2(t),\, a + \lfloor \log_2(h - 1) \rfloor)}$, so odd multipliers of a power-of-two step still produce no new shift conditions.

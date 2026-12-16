@@ -1,0 +1,53 @@
+\section{Exceptional Cyclic Orbits at the Prime Seventeen}\label{sec:p17}
+
+The shift theorem \cite[Theorem~1.2(a)]{Yang2026R21v101} requires $h_{\min}^2 < p^r$. At $p = 17$ and $k \in \{2, 3\}$ the active cutoff is $h_{\min} = 5$, so that theorem applies with $r = 2$ and gives the densities $1/289$ for $k = 2$ and $15/4624$ for $k = 3$ \cite[Table~4]{Yang2026R21v101}. The obstruction at $r = 1$ comes from $5$-subsets $Y$ of a $17$-cycle with $Y \cap (Y + s) \ne \emptyset$ for every shift $s$. Classifying these subsets removes the condition $h_{\min}^2 < p$ in this case.
+
+Fix $k \in \{2, 3\}$ and $t \ge 1$, put $n = 8 + 17t$, partition $[n] = [8] \sqcup E_1 \sqcup \dots \sqcup E_t$ with $|E_i| = 17$, and let $G = C_{17}^t$ rotate each cycle $E_i$ and fix $[8]$. Let $\alpha_k(t) \in \mathbb{Z}/17\mathbb{Z}$ be the sum of the weights of the $G$-fixed intersecting families all of whose members meet $[8]$, minus $d_{\mathrm{act}}(n,k)$, reduced modulo $17$. By the trace reduction of \cite[Section~4]{Yang2026R21v101}, $\alpha_k(t)$ is the value at the shifted parameter vector $(\tilde{a}_1(t), \dots, \tilde{a}_5(t)) \bmod 17$ of a polynomial obtained from the $224$-term diffuse polynomial $P_8$ of the covering graph $\mathrm{Cover}_8$, and this vector is periodic in $t$, extending $\alpha_k$ to $t = 0$ via the polynomial evaluation.
+
+\begin{theorem}[Exceptional cyclic orbits at $p = 17$]\label{thm:p17}
+Let $k \in \{2, 3\}$ and $t \ge 1$, and put $n = 8 + 17t$. Then $17 \mid M'(n,k)$, $w_m \equiv 0 \pmod{17}$ for every $m \ge 6$, $w_5 \not\equiv 0 \pmod{17}$, and
+\begin{equation}\label{eq:p17-decomposition}
+  \Delta(8 + 17t, k) \equiv \alpha_k(t) + 48\,t\,w_5 \pmod{17}.
+\end{equation}
+The sequence $\alpha_k(t)$ is purely periodic with minimal period $P_2 = 4$ and $P_3 = 32$, and indexed from $t = 0$ its periods are
+\begin{align*}
+  \alpha_2 &= (2, 4, 6, 14), \\
+  \alpha_3 &= (2, 4, 14, 10, 4, 9, 12, 8, 10, 4, 16, 11, 8, 5, 9, 6, \\
+  &\qquad 13, 9, 1, 11, 1, 2, 14, 10, 0, 7, 0, 15, 3, 11, 1, 14).
+\end{align*}
+For each residue $t_0$ modulo $P_k$, exactly $16$ of the $17$ residues $t \equiv t_0 \pmod{P_k}$ modulo $17 P_k$ satisfy $\Delta(8 + 17t, k) \not\equiv 0 \pmod{17}$, and $D_n(k) \notin \mathbb{Z}$ for these $n$. The set of arities $n$ so obtained is a union of arithmetic progressions of density $16/289$. In particular $D_{25 + 1156j}(2) \notin \mathbb{Z}$ and $D_{25 + 9248j}(3) \notin \mathbb{Z}$ for every $j \ge 0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Arithmetic.} The bases $2b+1$ with $b \le 3$ are $3, 5, 7$, each of multiplicative order $16$ modulo $17$. For $m \ge 7$ and $b \le 3$ one has $2^4 \mid 2^{m-b}$, and for $m = 6$ the exponents $S(6,b)\,2^{6-b}$ are $32$, $496$, and $720$, all divisible by $16$. Hence $A(k,m) \equiv 1$ and $w_m \equiv 0 \pmod{17}$ for $m \ge 6$. Table~\ref{tab:p17} lists $A(k,m) \bmod 17$ for $2 \le m \le 5$, giving $w_5 \equiv 15$ for $k = 2$ and $w_5 \equiv 12$ for $k = 3$. Since $n - 1 \ge 7$, one has $e_{(k)} \equiv 1$ and $2n \equiv 16 \pmod{17}$, so $17 \mid M(n,k)$ and $17 \nmid \gcd(e_{(k)}, n)$, whence $17 \mid M'(n,k)$.
+
+\emph{Reduction to fixed families.} The weight of a family is the product of $w_{|X|}$ over its members $X$, so a family with a member of size at least $6$ has weight $0$ modulo $17$. The group $G$ has order $17^t$ and preserves weights, so the families outside the fixed set of $G$ cancel modulo $17$. Two sets whose parts in every cycle $E_i$ have size at most $4$ can be made disjoint on every cycle by an element of $G$, because at most $4 \cdot 4 = 16 < 17$ rotations of $E_i$ make the two parts meet. Let $\mathcal{F}$ be a $G$-fixed intersecting family whose members have size at most $5$. If every member meets $[8]$, then every member has at most $4$ points in each cycle, and the separation property forces the traces on $[8]$ to intersect pairwise. These families contribute $\alpha_k(t) + d_{\mathrm{act}}(n,k)$.
+
+\emph{Exceptional members.} Suppose that $Y \in \mathcal{F}$ satisfies $Y \cap [8] = \emptyset$. If every cycle part of $Y$ had at most $4$ points, some $g \in G$ would give $Y \cap g(Y) = \emptyset$, so $Y \subseteq E_i$ for one cycle, $|Y| = 5$, and $Y - Y = \mathbb{Z}/17\mathbb{Z}$ after identifying $E_i$ with $\mathbb{Z}/17\mathbb{Z}$. Exhaustive enumeration of the $\binom{17}{5} = 6{,}188$ five-subsets of $\mathbb{Z}/17\mathbb{Z}$, which form $364$ translation orbits, shows the following.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item Exactly $48$ orbits satisfy $A - A = \mathbb{Z}/17\mathbb{Z}$.
+\item No two distinct orbits among these $48$ contain sets $A, A'$ with $A - A' = \mathbb{Z}/17\mathbb{Z}$.
+\item No set $B$ with $1 \le |B| \le 4$ satisfies $B - A = \mathbb{Z}/17\mathbb{Z}$ for an exceptional $A$. For $|B| \le 3$ this follows from $5|B| \le 15 < 17$.
+\end{enumerate}
+Every other member $X \in \mathcal{F}$ meets all $17$ translates of $Y$ in $E_i$, so $(X \cap E_i) - Y = \mathbb{Z}/17\mathbb{Z}$ and $|X \cap E_i| \ge 4$. Since $|X| \le 5$, either $X \subseteq E_i$ with $|X| = 5$, which places $X$ in the orbit of $Y$ by~(ii), or $|X \cap E_i| = 4$, which~(iii) excludes. Hence $\mathcal{F}$ is a single exceptional orbit of $17$ five-sets, of weight $w_5^{17} \equiv w_5 \pmod{17}$. The $48$ orbits in each of the $t$ cycles give $48\,t\,w_5$, which proves~\eqref{eq:p17-decomposition}.
+
+\emph{Periods and density.} Since $16 \mid \binom{64}{j}$ (and hence $16 \mid \binom{17 \cdot 64}{j}$) for $1 \le j \le 4$, matching the order $64$ of the five-dimensional Vandermonde shift modulo $16$ in Section~\ref{subsec:subgroup}, Vandermonde's identity gives $\binom{17(t + 64)}{j} \equiv \binom{17t}{j} \pmod{16}$ for $0 \le j \le 4$. The shifted parameter vector $(\tilde{a}_1(t), \dots, \tilde{a}_5(t)) \bmod 17$ therefore has global period dividing $64$. Recomputing the $224$-term polynomial $P_8$ and evaluating it across one complete $64$-step cycle establishes the minimal periods $P_2 = 4$ and $P_3 = 32$ and the vectors $\alpha_2$ and $\alpha_3$. At $t = 0$ the value $\alpha_k(0) = 2$ agrees with $\Delta(8,2) \equiv \Delta(8,3) \equiv 2 \pmod{17}$. Fix $t_0$ and write $t = t_0 + P_k u$. Then $\Delta(8 + 17t, k) \equiv \alpha_k(t_0) + 48 w_5 t_0 + 48 w_5 P_k u \pmod{17}$, and $48 w_5 P_k \not\equiv 0 \pmod{17}$ because $17 \nmid 48 w_5$ and $17 \nmid P_k$. As $u$ runs over $\mathbb{Z}/17\mathbb{Z}$, the residue takes each value once, so exactly one class of $u$ gives $0$. Since $17 \mid M'(n,k)$, every nonzero residue gives $M'(n,k) \nmid \Delta(n,k)$. The admissible $t$ form $16 P_k$ of the $17 P_k$ classes modulo $17 P_k$, and $n = 8 + 17t$ then covers $16 P_k$ of the $289 P_k$ classes modulo $289 P_k$, a density of $16/289$. At $t = 1 + 17 P_k j$ the residues are $\alpha_2(1) + 6 = 10$ and $\alpha_3(1) + 15 \equiv 2$, with $n = 25 + 1156 j$ for $k = 2$ and $n = 25 + 9248 j$ for $k = 3$.
+\end{proof}
+
+\begin{table}[!htbp]
+\centering
+\caption{Data of Theorem~\ref{thm:p17}. The slope is $48 w_5 \bmod 17$, the residue is $\Delta(25,k) \bmod 17$, and the progression is $n \equiv 25$ modulo the listed modulus.}
+\label{tab:p17}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}clrrrrrrr@{}}
+\toprule
+Width $k$ & $A(k,2..5) \bmod 17$ & $w_5$ & Slope & Period $P_k$ & $\alpha_k(1)$ & Residue & Progression & Density \\
+\midrule
+$2$ & $(11, 9, 13, 16)$ & $15$ & $6$ & $4$ & $4$ & $10$ & $1156$ & $16/289$ \\
+$3$ & $(11, 12, 16, 13)$ & $12$ & $15$ & $32$ & $4$ & $2$ & $9248$ & $16/289$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The density $16/289$ exceeds the densities $1/289$ and $15/4624$ of \cite[Table~4]{Yang2026R21v101} by the factors $16$ and $256/15$, and the mechanism works with the first power of $17$. Smaller analogs were also checked by literal evaluation. At $p = 5$ with $h = 3$, where exceptional orbits fail to be isolated (two exceptional orbits cross-intersect), the general trace-plus-exceptional decomposition $\Delta \equiv \alpha + \Delta_{\mathrm{exc}} \pmod{5}$ was verified directly, while the linear isolated-orbit prediction is omitted (recorded as undefined, and indeed the exceptional contribution can vanish, as at \mbox{$w_3 \equiv 1 \pmod{5}$} with $(a_2, a_3, a_4) \equiv (3, 2, 1) \pmod{5}$). At $p = 7$ with $h = 3$, where exceptional orbits are isolated, both the general decomposition and the linear isolated-orbit formula matching~\eqref{eq:p17-decomposition} were verified.

@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0",
+  "release": "odd-carrier-cover-ratios-ext",
+  "version": "1.0.0",
+  "publication_date": "2026-12-16",
+  "author": {
+    "name": "Won Chul Yang",
+    "affiliation": "Independent Researcher",
+    "email": "wcy0969@gmail.com",
+    "orcid": "0009-0004-6447-2688"
+  },
+  "counts": {
+    "data_files": 10,
+    "rust_sources": 3,
+    "python_scripts": 10,
+    "total_entries": 23
+  },
+  "data_files": {
+    "results_combinatorial_crosschecks.json": {
+      "file": "data/results_combinatorial_crosschecks.json",
+      "bytes": 12527,
+      "sha256": "c6e9ceaeb5ba0a21aaee053fabaa31787054335feded2942f20f296c199f7ae0",
+      "lf_only": true,
+      "description": "K_7 duality (1,254 vs 1,059, 2,350,602+1), literal [12]/[11] ground-set checks, non-cancellation, R21 v1.0.0 audit"
+    },
+    "results_frontier_audit_and_theorems.json": {
+      "file": "data/results_frontier_audit_and_theorems.json",
+      "bytes": 8941,
+      "sha256": "cefb40376c69c07646eec5aba37a4dc9df165fb011868e5cf14b88a9ec911381",
+      "lf_only": true,
+      "description": "19-pair feasibility matrix, degree-d identity, shadow-duality IE, (10,1)/(10,2) audit, Vandermonde completeness"
+    },
+    "results_frontier_v2_sharpenings.json": {
+      "file": "data/results_frontier_v2_sharpenings.json",
+      "bytes": 20860,
+      "sha256": "5d316ab20e323ed7cf2c3ca36c76e54d072353e98a2a1362e0f6a28da703ddcf",
+      "lf_only": true,
+      "description": "C2 (10,1) all-split, C3 (10,2) T_new=3^5712*5^171426, C4 (12,5) degree-4 blueprint (roadmap only)"
+    },
+    "results_n11_k4.json": {
+      "file": "data/results_n11_k4.json",
+      "bytes": 10235,
+      "sha256": "ce4207d8aee9fbb999b8bd2dc15f9cbd894e92d7501c20fed74918fbc12ca509",
+      "lf_only": true,
+      "description": "D_{11}(4) not in Z certificate (degree-4 hybrid-degree nested T_1 | T_2 | B^4 over {3,5,7})"
+    },
+    "results_n12_k2_mod11.json": {
+      "file": "data/results_n12_k2_mod11.json",
+      "bytes": 4487,
+      "sha256": "3e5084e8bc67c9c67ab874e5a647f0ad0fa20dd1115ae5f0b534fa15b66740c8",
+      "lf_only": true,
+      "description": "D_{12}(2) not in Z certificate via 11-cycle orbit reduction (Method A I(G_A, -1), Method B centered-orbit cancellation, toy checks)"
+    },
+    "results_n12_k6.json": {
+      "file": "data/results_n12_k6.json",
+      "bytes": 10902,
+      "sha256": "b153464a218360c902953674461bdb7b46e44425e4ba3e9afc543da05bd9cd8e",
+      "lf_only": true,
+      "description": "D_{12}(6) not in Z certificate (degree-2 dual-modulus T_*' | T_* | E^2 over {3,5,7,11,13})"
+    },
+    "results_n12_k7_to_k10.json": {
+      "file": "data/results_n12_k7_to_k10.json",
+      "bytes": 55192,
+      "sha256": "7c58fecd3287de79e8b68c34dbc0bd8314236a452c105504849c55797c171104",
+      "lf_only": true,
+      "description": "D_{12}(7..10) not in Z certificates plus cross-version consistency D_{12}(11) replay matching R21 v1.0.1"
+    },
+    "results_p17_exceptional_orbits.json": {
+      "file": "data/results_p17_exceptional_orbits.json",
+      "bytes": 60628,
+      "sha256": "d09ac34d9257d65f32d8bb5087d35906a448d848c75971f96c8efe4f46faae27",
+      "lf_only": true,
+      "description": "Theorem 6: p=17 exceptional cyclic orbits (364/48, 224-term P_8, density 16/289 for k in {2,3})"
+    },
+    "results_parity_adjudication_repro.json": {
+      "file": "data/results_parity_adjudication_repro.json",
+      "bytes": 24527,
+      "sha256": "323e953f1aad3c92f821d514472236ee1b9882309f41c3337a5dd87eb280f3dc",
+      "lf_only": true,
+      "description": "Theorem 1 tail counterexample, class partitions, Theorem 5 tests/counterexamples, folded channels, dyadic distances"
+    },
+    "results_r25_sharp_bounds.json": {
+      "file": "data/results_r25_sharp_bounds.json",
+      "bytes": 11794,
+      "sha256": "129b09d27cfed39fc5d792c43ff747f03bb8209ef194df4bcdeb5629e7953e34",
+      "lf_only": true,
+      "description": "Degree-independent criterion, sharp (10,1) 8/10 thresholds, (10,2) T_direct=3^6000*5^171228, 18 p=5 red checksums, Vandermonde F01, M'(10,2) log2"
+    }
+  },
+  "rust_sources": {
+    "src/n11_k4_ntt.rs": {
+      "file": "src/n11_k4_ntt.rs",
+      "bytes": 136007,
+      "sha256": "e814ad5621a5c83615c1e49b713155b7a4067553460a7d89a2fefee9a60363c1",
+      "lf_only": true,
+      "description": "Zero-crate Rust 3-prime Montgomery NTT engine for D_{11}(4) (byte-identical provenance)"
+    },
+    "src/n12_k6_ntt.rs": {
+      "file": "src/n12_k6_ntt.rs",
+      "bytes": 126191,
+      "sha256": "5c7a0104f8a70ab220529516d6fe5112bb04456c03f544551e548fae77a0746a",
+      "lf_only": true,
+      "description": "Zero-crate Rust 3-prime Montgomery NTT engine for D_{12}(6) (byte-identical provenance)"
+    },
+    "src/n12_k7_to_k10_ntt.rs": {
+      "file": "src/n12_k7_to_k10_ntt.rs",
+      "bytes": 109477,
+      "sha256": "b75a11ab863481e0f1bd59b95fc2a6e9db8951f1eab19a0344e078ab7ce3b940",
+      "lf_only": true,
+      "description": "Zero-crate Rust 3-prime Montgomery NTT engine for D_{12}(7..11) (byte-identical provenance)"
+    }
+  },
+  "python_scripts": {
+    "src/audit_frontier_and_theorems.py": {
+      "file": "src/audit_frontier_and_theorems.py",
+      "bytes": 18795,
+      "sha256": "1391561b7f95ac98b63467b6b03fc61a605f58fef9d3d01b5fafcb3bcd4ab681",
+      "lf_only": true,
+      "description": "19-pair feasibility matrix and structural theorem verification driver"
+    },
+    "src/prove_n11_k4.py": {
+      "file": "src/prove_n11_k4.py",
+      "bytes": 19701,
+      "sha256": "bd9bd69bb29a654ff8427625f143545bc7774a5ccbc7cad287804af82a81f0df",
+      "lf_only": true,
+      "description": "D_{11}(4) degree-4 proof driver (optional --r21-dir, default temp --out)"
+    },
+    "src/prove_n12_k6.py": {
+      "file": "src/prove_n12_k6.py",
+      "bytes": 15193,
+      "sha256": "7dcaf470f1278538914ec5f12a24d62874db116f7e733941c89c472b9e0416b3",
+      "lf_only": true,
+      "description": "D_{12}(6) degree-2 proof driver (default temp --out)"
+    },
+    "src/prove_n12_k7_to_k10.py": {
+      "file": "src/prove_n12_k7_to_k10.py",
+      "bytes": 19620,
+      "sha256": "a03def2fbc604b4507fc3b427020c9a6def1ec5b8922bd0556ee94436b2136b7",
+      "lf_only": true,
+      "description": "D_{12}(7..11) multi-k proof driver (--check-archived, default temp --out)"
+    },
+    "src/verify_combinatorial_crosschecks.py": {
+      "file": "src/verify_combinatorial_crosschecks.py",
+      "bytes": 97933,
+      "sha256": "1a89d91b7163be98a291bf9e2fca9de347548b54f37726a7744a98fcd171d3dd",
+      "lf_only": true,
+      "description": "K_7 duality, ground-set cross-checks, and optional --r21-dir audit"
+    },
+    "src/verify_frontier_v2_sharpenings.py": {
+      "file": "src/verify_frontier_v2_sharpenings.py",
+      "bytes": 58922,
+      "sha256": "a1c78a958f6d69e5e3b127dcc9693d8597419a178a8082c3825946e329c25566",
+      "lf_only": true,
+      "description": "Theorem 4(A)/(B)/(C) sharpenings and (12,5) blueprint verifier"
+    },
+    "src/verify_n12_k2_mod11.py": {
+      "file": "src/verify_n12_k2_mod11.py",
+      "bytes": 37366,
+      "sha256": "c1a0ba7bb271895e678f235a0930763b1d5cbb3ca0f734b174da8bb0971fcd37",
+      "lf_only": true,
+      "description": "D_{12}(2) not in Z dual-method 11-cycle orbit-reduction verifier (--out, --write-frozen)"
+    },
+    "src/verify_p17_exceptional_orbits.py": {
+      "file": "src/verify_p17_exceptional_orbits.py",
+      "bytes": 43394,
+      "sha256": "09a7319d0f459c347be2bde97f2bbc914b9f0cb0c9609c9bc42c2153b7a643fc",
+      "lf_only": true,
+      "description": "Theorem 6 (p=17 exceptional cyclic orbits, density 16/289) verifier"
+    },
+    "src/verify_parity_adjudication.py": {
+      "file": "src/verify_parity_adjudication.py",
+      "bytes": 35320,
+      "sha256": "882f242be4a907eb7e75863b4fbe7c95dd345f5afd8ea95b53e2b05255bf0b77",
+      "lf_only": true,
+      "description": "Theorem 1, partition, Theorem 5, folded-channel, and dyadic distance verifier"
+    },
+    "src/verify_r25_sharp_bounds.py": {
+      "file": "src/verify_r25_sharp_bounds.py",
+      "bytes": 40545,
+      "sha256": "6a8cfd8750197308597a2fb397e849fab7edb35ecb7c6919e39203393597fb24",
+      "lf_only": true,
+      "description": "Degree-independent criterion, sharp (10,1)/(10,2) bounds, p=5 red-sum regression, and F01/F10 verifier"
+    }
+  }
+}

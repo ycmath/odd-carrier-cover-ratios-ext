@@ -1,0 +1,56 @@
+\section{Introduction}\label{sec:intro}
+
+For a width $k \ge 1$, the odd flat carrier lattice $M_k$ has $2k+3$ elements, and its $n$-ary constant-free clone $O_{k,n}$ consists of the operations $R^n \to R$ on the $2k+1$ atoms $R \subset M_k$ realized by $R$-preserving constant-free terms in meet, join, and the carrier involution \cite{Yang2026R13,Yang2026R14}. For $n \ge 3$ the clone cardinality factors as $|O_{k,n}| = F(k,n)\,\mathrm{fiber}_n(k)$ into an even-signature multiplicity $F(k,n)$ and a per-signature fiber count $\mathrm{fiber}_n(k)$ \cite[Theorem~5.2]{Yang2026R20}. With the Stirling-weighted products
+\begin{equation}\label{eq:Akm-def}
+  A(k,m) = \prod_{b=1}^{\min(k,m)} (2b+1)^{S(m,b)\,2^{m-b}},
+  \qquad e_{(k)} = A(k,n-1),
+\end{equation}
+where $S(m,b)$ is a Stirling number of the second kind, the signature-layer count is $|L(n,k)| = e_{(k)}^{n-1} M(n,k)$ with $M(n,k) = e_{(k)} + 2n$, and the diffuse cover ratio is
+\begin{equation}\label{eq:Dnk-intro}
+  D_n(k) = \frac{\mathrm{fiber}_n(k)}{|L(n,k)|} = d_{\mathrm{inact}}(n,k) - \frac{2n\,\Delta(n,k)}{M(n,k)} \in \mathbb{Q},
+\end{equation}
+where $d_{\mathrm{inact}}(n,k)$ and $d_{\mathrm{act}}(n,k)$ are the inactive-state and active-state covering sums and $\Delta(n,k) = d_{\mathrm{inact}}(n,k) - d_{\mathrm{act}}(n,k)$ \cite[Theorem~5.3]{Yang2026R20}. Writing $M'(n,k) = M(n,k)/\gcd(e_{(k)}, n)$, one has $D_n(k) \in \mathbb{Z}$ if and only if $M'(n,k) \mid \Delta(n,k)$ \cite[Lemma~6.1]{Yang2026R20}. The identity $D_3(k) = 1$ holds for every $k$, and the cover-ratio problem asks whether $D_n(k) \notin \mathbb{Z}$ for every $n \ge 4$ and $k \ge 1$.
+
+\subsection{Notation}\label{subsec:notation}
+
+The clone notation $O_{k,n}$ lists the width first and the arity second, while the ratio notation $D_n(k)$ lists the arity first. We write the pair $(n,k)$ throughout, so that the pair $(n,k)$ corresponds to the clone $O_{k,n}$ and the ratio $D_n(k)$. Five counting quantities are kept distinct. The signature-layer count is $|L(n,k)| = e_{(k)}^{n-1} M(n,k)$. The fiber count is $\mathrm{fiber}_n(k) = e_{(k)}^{n-1}(e_{(k)} d_{\mathrm{inact}}(n,k) + 2n\, d_{\mathrm{act}}(n,k))$. The clone cardinality is $|O_{k,n}| = F(k,n)\,\mathrm{fiber}_n(k)$. The linear factor is $M(n,k) = e_{(k)} + 2n$, and the reduced modulus is $M'(n,k) = M(n,k)/\gcd(M(n,k), 2n)$, which equals $M(n,k)/\gcd(e_{(k)}, n)$ because $e_{(k)}$ is odd. We write $a_m = A(k,m)$ and $w_m = a_m - 1$ when $k$ is fixed, $v_p$ for the $p$-adic valuation, and $\tilde{\Delta}(n,k) = \Delta(n,k)/G_n(k)$ for the upper-shadow normalized discrepancy of \cite[Lemma~2.3]{Yang2026R21v101}, which satisfies $D_n(k) \in \mathbb{Z}$ if and only if $M'(n,k) \mid \tilde{\Delta}(n,k)$. The quotient bounds $q_{\max,\mathrm{tight}}(n,k)$ and $q_{\max,\mathrm{loose}}(n,k)$ are the ceilings on $\tilde{\Delta}(n,k)/M'(n,k)$ obtained from the tight and loose forms of the star capacity bound \cite[Theorem~2.4]{Yang2026R21v101}. For a fixed arity $n$, all five quantities and $D_n(k)$ stabilize in $k$ at the thresholds of \cite[Proposition~2.2]{Yang2026R21v101}, and in particular $D_{12}(k) = D_{12}(11)$ for every $k \ge 11$.
+
+\subsection{Prior Results and the Present Contributions}\label{subsec:contributions}
+
+Release~20 \cite{Yang2026R20} proved $D_n(k) \notin \mathbb{Z}$ for $4 \le n \le 8$ and all $k \ge 1$. Release~21 \cite{Yang2026R21v101} extended the closures to all $k \ge 1$ at $n = 9$, to $k \ge 3$ at $n = 10$, to $k \ge 5$ at $n = 11$, and to the stabilized band $k \ge 11$ at $n = 12$, leaving the $16$ pairs $(10, 1)$, $(10, 2)$, $(11, 1..4)$, and $(12, 1..10)$ open among $n \le 12$. Version~1.0.1 of Release~21 \cite{Yang2026R21v101}, which supersedes version~1.0.0 \cite{Yang2026R21v100}, corrects an inverted containment test in the enumeration of the configurations containing a complete graph $K_7$ and re-certifies $D_{12}(k) \notin \mathbb{Z}$ for $k \ge 11$ \cite[Theorem~3.5 and Remark~3.6]{Yang2026R21v101}. The certificates of Section~\ref{sec:closures} use the corrected enumeration of $1{,}254$ subcases throughout.
+
+Table~\ref{tab:frontier} records the status of the pairs with $10 \le n \le 12$ before and after the present work. Within the Dual-Rail Carrier Program, Releases~22 to~24 treat separate questions, and the present Companion Release~25 continues the cover-ratio line of Releases~20 and~21.
+
+\begin{table}[!htbp]
+\centering
+\caption{Status of $D_n(k) \notin \mathbb{Z}$ for $10 \le n \le 12$. Closures from Release~21 version~1.0.1 are listed with the closures proved here.}
+\label{tab:frontier}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Arity $n$ & Closed in Release~21 & Closed here & Open after this work \\
+\midrule
+$10$ & $k \ge 3$ & none & $k \in \{1, 2\}$ \\
+$11$ & $k \ge 5$ & $k = 4$ (Thm.~\ref{thm:n11-k4}) & $k \in \{1, 2, 3\}$ \\
+$12$ & $k \ge 11$ & $k = 2$ (Thm.~\ref{thm:n12-k2}), $6 \le k \le 10$ (Thm.~\ref{thm:n12-k6-k10}) & $k \in \{1, 3, 4, 5\}$ \\
+\midrule
+Open pairs & $16$ & $7$ closed & $9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The contributions are the following.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=2pt]
+\item Theorem~\ref{thm:degree-d} is a truncated shifted-fraction criterion of arbitrary degree $d \ge 2$ for moduli $T \mid B^d$. Its hypothesis is the signed-sum bound $c^d q_{\max} + c^{d-1}|S_{\mathrm{small}}| < 2^{-1000}\,T$, and it allows local degrees that differ between prime channels. Proposition~\ref{prop:degree-indep} removes the truncation degree, higher red levels, and the factor $c^{d-1}$ on the exclusion interval by inverting $M' = c + B$ modulo $T/\gcd(B,T)$.
+\item Theorem~\ref{thm:n11-k4} proves $D_{11}(4) \notin \mathbb{Z}$ with degree $d = 4$, and hence $D_{11}(k) \notin \mathbb{Z}$ for every $k \ge 4$.
+\item Theorem~\ref{thm:n12-k6-k10} proves $D_{12}(k) \notin \mathbb{Z}$ for $6 \le k \le 10$, and hence for every $k \ge 6$. Applied at $k = 11$, the engine for $7 \le k \le 10$ gives a cross-version consistency replay reproducing the residues of the Release~21 certificate.
+\item Theorem~\ref{thm:n12-k2} proves $D_{12}(2) \notin \mathbb{Z}$ via the complementary-layer cancellation identity of Lemma~\ref{lem:comp-layer-cancel} and an $11$-cycle orbit reduction showing $\Delta(12,2) \equiv 10 \pmod{11}$. Together with Theorems~\ref{thm:n11-k4} and~\ref{thm:n12-k6-k10}, the $7$ new closures reduce the open pairs with $n \le 12$ from $16$ to $9$, leaving $(10, 1..2)$, $(11, 1..3)$, $(12, 1)$, and $(12, 3..5)$.
+\item Theorem~\ref{thm:shadow-obstructions} collects a shadow-duality identity with kernel and down-set inclusion-exclusion, exact sharp obstructions at $(10, 1)$ ($i \ge 8$ for two-channel moduli and $i \ge 10$ for arbitrary moduli $T > q_{\max,\mathrm{tight}}(10,1)$), and the combined moduli $T_{\mathrm{new}} = 3^{5712} \cdot 5^{171426}$ and $T_{\mathrm{direct}} = 3^{6000} \cdot 5^{171228}$ at $(10, 2)$.
+\item Theorem~\ref{thm:subgroup} shows that the set of shifts preserving a coset of an invariant submodule is a subgroup, for linear operators of finite order over any commutative ring.
+\item Theorem~\ref{thm:p17} proves $D_n(k) \notin \mathbb{Z}$ for $k \in \{2, 3\}$ on a union of arithmetic progressions of density $16/289$ along $n = 8 + 17t$, a factor $16$ (for $k = 2$) and $256/15$ (for $k = 3$) above the densities obtained at $p = 17$ in \cite[Table~4]{Yang2026R21v101}.
+\end{enumerate}
+Section~\ref{sec:feasibility} surveys $19$ open and closed pairs, records a verified degree-$4$ blueprint for $(12, 5)$ that has not been executed, states the open problems, and records three unexecuted follow-up directions.
+
+\subsection{Organization}\label{subsec:organization}
+
+Section~\ref{sec:degree-d} proves Theorem~\ref{thm:degree-d} and Proposition~\ref{prop:degree-indep} and fixes the arithmetic conventions. Section~\ref{sec:closures} proves Theorems~\ref{thm:n11-k4}, \ref{thm:n12-k6-k10}, and~\ref{thm:n12-k2}. Section~\ref{sec:structural} proves Theorems~\ref{thm:shadow-obstructions} and~\ref{thm:subgroup}, and Section~\ref{sec:p17} proves Theorem~\ref{thm:p17}. Appendix~\ref{app:artifact-map} maps every computation to its program and certificate.

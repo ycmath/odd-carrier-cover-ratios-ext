@@ -1,0 +1,80 @@
+\section{Feasibility of the Remaining Pairs and Open Problems}\label{sec:feasibility}
+
+\subsection{Feasibility Survey}\label{subsec:feasibility-matrix}
+
+Table~\ref{tab:feasibility} lists, for the $9$ open pairs with $n \le 12$, the $7$ pairs closed in Section~\ref{sec:closures}, and the stabilized pairs $(13,12)$, $(14,13)$, $(15,14)$, the quantities $g = \gcd(e_{(k)}, n)$ and $c = 2n/g$, a lower bound for $\lfloor \log_2 M'(n,k) \rfloor$, the ceiling $q_{\max,\mathrm{loose}}(n,k)$ in bits, a lower bound for the bit length of the top-layer power $a_{n-2}^{n-1}$, and the difference of the last two columns. All entries use $D_{\mathrm{LOG}} = 100{,}000$ and no integer $A(k,m)$ with $m \ge 9$. The difference is positive exactly at $(12,6)$ to $(12,10)$, where degree $d = 2$ suffices. At $(11,4)$ the negative difference of $2{,}182{,}148$ bits is bridged by degree $d = 4$, and at $(12,2)$ the negative difference of $8{,}256{,}085$ bits is bypassed by the cyclic reduction of Theorem~\ref{thm:n12-k2}.
+
+The column $q_{\max,\mathrm{loose}}$ and the certificate ceilings of Table~\ref{tab:margins} bound the same quotient with different slack. For $n = 11$ both carry $C_{\mathrm{pair}}(11) = 1{,}012$ bits above the common base, and the values agree. For $n = 12$ the column carries $C_{\mathrm{pair}}(12) = 1{,}573$ bits together with one bit for each of the $462$ complementary pairs of $6$-sets, a total of $2{,}035$ bits, while the certificate drivers carry $2{,}048$ bits. After outward rounding, the certificate ceilings exceed the column entries by $12$ or $13$ bits, for instance $177{,}899{,}535$ against $177{,}899{,}522$ at $(12,6)$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Feasibility survey of $19$ pairs. Bit counts are certified bounds from integer logarithm brackets, and the difference is the top-layer bound minus the quotient ceiling.}
+\label{tab:feasibility}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+Pair & $g$ & $c$ & $\lfloor \log_2 M' \rfloor \ge$ & $q_{\max,\mathrm{loose}}$ & $a_{n-2}^{n-1}$ bits $\ge$ & Difference & Status \\
+\midrule
+$(10, 1)$ & $1$ & $20$ & $405$ & $13{,}030$ & $1{,}825$ & $-11{,}205$ & open \\
+$(10, 2)$ & $5$ & $4$ & $76{,}190$ & $407{,}464$ & $171{,}678$ & $-235{,}786$ & open \\
+$(11, 1)$ & $1$ & $22$ & $811$ & $36{,}212$ & $4{,}057$ & $-32{,}155$ & open \\
+$(11, 2)$ & $1$ & $22$ & $304{,}555$ & $2{,}143{,}189$ & $761{,}932$ & $-1{,}381{,}257$ & open \\
+$(11, 3)$ & $1$ & $22$ & $3{,}657{,}205$ & $10{,}177{,}640$ & $6{,}196{,}961$ & $-3{,}980{,}679$ & open \\
+$(11, 4)$ & $1$ & $22$ & $10{,}576{,}253$ & $16{,}260{,}798$ & $14{,}078{,}650$ & $-2{,}182{,}148$ & Thm.~\ref{thm:n11-k4} \\
+$(12, 1)$ & $3$ & $8$ & $1{,}621$ & $122{,}039$ & $8{,}926$ & $-113{,}113$ & open \\
+$(12, 2)$ & $3$ & $8$ & $1{,}217{,}787$ & $11{,}606{,}198$ & $3{,}350{,}113$ & $-8{,}256{,}085$ & Thm.~\ref{thm:n12-k2} \\
+$(12, 3)$ & $3$ & $8$ & $21{,}700{,}931$ & $77{,}609{,}506$ & $40{,}229{,}259$ & $-37{,}380{,}247$ & open \\
+$(12, 4)$ & $3$ & $8$ & $80{,}838{,}959$ & $155{,}475{,}905$ & $116{,}338{,}785$ & $-39{,}137{,}120$ & open \\
+$(12, 5)$ & $3$ & $8$ & $135{,}465{,}849$ & $179{,}275{,}696$ & $168{,}122{,}301$ & $-11{,}153{,}395$ & blueprint \\
+$(12, 6)$ & $3$ & $8$ & $156{,}719{,}580$ & $177{,}899{,}522$ & $182{,}988{,}971$ & $+5{,}089{,}449$ & Thm.~\ref{thm:n12-k6-k10} \\
+$(12, 7)$ & $3$ & $8$ & $160{,}719{,}412$ & $176{,}355{,}763$ & $185{,}010{,}547$ & $+8{,}654{,}784$ & Thm.~\ref{thm:n12-k6-k10} \\
+$(12, 8)$ & $3$ & $8$ & $161{,}107{,}884$ & $176{,}119{,}038$ & $185{,}145{,}433$ & $+9{,}026{,}395$ & Thm.~\ref{thm:n12-k6-k10} \\
+$(12, 9)$ & $3$ & $8$ & $161{,}127{,}510$ & $176{,}103{,}851$ & $185{,}149{,}638$ & $+9{,}045{,}787$ & Thm.~\ref{thm:n12-k6-k10} \\
+$(12, 10)$ & $3$ & $8$ & $161{,}127{,}993$ & $176{,}103{,}416$ & $185{,}149{,}687$ & $+9{,}046{,}271$ & Thm.~\ref{thm:n12-k6-k10} \\
+$(13, 12)$ & $13$ & $2$ & $1{,}639{,}382{,}540$ & $1{,}953{,}065{,}321$ & $1{,}933{,}535{,}994$ & $-19{,}529{,}327$ & open \\
+$(14, 13)$ & $7$ & $4$ & $17{,}650{,}008{,}050$ & $22{,}727{,}374{,}757$ & $21{,}311{,}973{,}074$ & $-1{,}415{,}401{,}683$ & open \\
+$(15, 14)$ & $15$ & $2$ & $200{,}314{,}208{,}895$ & $275{,}908{,}238{,}546$ & $247{,}100{,}112{,}739$ & $-28{,}808{,}125{,}807$ & open \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{A Degree-Four Blueprint for \texorpdfstring{$(12,5)$}{(12,5)}}\label{subsec:blueprint}
+
+\begin{remark}[Blueprint for $(12,5)$]\label{rem:blueprint}
+The following parameters were verified for Theorem~\ref{thm:degree-d} at $(12,5)$, where $E = A(5,11)/3$ and $M'(12,5) = E + 8$. No residues have been computed, so the blueprint is not a certificate. Since $13 \nmid A(5,m)$ for every $m$, the channels are $p \in \{3, 5, 7, 11\}$, with $(v_3, v_5, v_7, v_{11})(E) = (37{,}313{,}023;\, 523{,}776;\, 7{,}296{,}256;\, 15{,}790{,}720)$. The exponent vectors
+\begin{align*}
+  \mathbf{e}_{\mathrm{hi}} &= (50{,}953{,}534;\, 2{,}095{,}000;\, 15{,}743{,}023;\, 14{,}298{,}488), \\
+  \mathbf{e}_{\mathrm{lo}} &= \mathbf{e}_{\mathrm{hi}} - (200, 200, 200, 200)
+\end{align*}
+have local degrees $(d_3, d_5, d_7, d_{11}) = (2, 4, 3, 1)$, so both moduli divide $E^4$. Against the certificate ceiling of $179{,}275{,}708$ bits, the lower bounds $179{,}284{,}529$ and $179{,}282{,}494$ for $\log_2 T_{\mathrm{hi}}$ and $\log_2 T_{\mathrm{lo}}$ give a $q$-side margin of $6{,}774$ bits under $T_{\mathrm{lo}}$ after the $12$ bits of $8^4$. The $21$ big classes $(0, 5..11)$, $(1, 13..17)$, $(2, 19..23)$, and $(3, 25..28)$ comprise $1{,}003{,}175$ orbits, namely $15{,}951$, $879{,}157$, $108{,}058$, and $9$ for $r = 0, 1, 2, 3$. There are $66$, $19$, and $2$ red classes at levels $1$, $2$, and $3$, the last two being $(10, 0)$ and $(11, 0)$. The largest small class is $(1, 12)$ with at most $179{,}077{,}972$ bits, so $8^3 |S_{\mathrm{small}}| \le 2^{179077989}$ and the tail margin under $T_{\mathrm{lo}}$ is $204{,}505$ bits. In the class $(3, 28)$, whose residual graph is $K_8$, the cap $e_8 \le 33$ eliminates every nonempty selection of $s \in \{1, \dots, 8\}$ outer $4$-sets dual to $7$-cliques of $K_8$, since such a selection excludes $N_3 = 56 - \binom{8 - s}{3 - s}$ inner $4$-sets (taking the binomial as $0$ for $s > 3$) and subtracts $s$ for the selected outer generators, giving $e_8 \ge N_3 - s \ge 34 > 33$ (attained at $s = 1$, where $N_3 = 35$).
+\end{remark}
+
+The enumeration of the classes containing $K_7$ at $(12,5)$ needs one test more than at $(12,6)$ and $(11,4)$. Let $N_3$ and $N_4$ count the excluded inner sets of sizes $4$ and $5$, which contain the sets $\{v\} \cup C$ for the triangles and the $4$-cliques $C$ of $K_7$. A choice of outer sets can exclude all $35$ sets from triangles and only $34$ of the $35$ sets from $4$-cliques, namely when it consists of the complements of all edges of $K_7$ outside one triangle. With the external $5$-clique selected, this gives $(N_3, N_4) = (41, 39)$ in $35$ configurations and $(41, 38)$ in $1{,}190$ configurations. At $(12,6)$ the cap $39 < 41$ in the class $(3,25)$, and at $(11,4)$ the limit $27 < 35$, exclude these configurations, so a shortcut that infers full coverage of the $4$-cliques from full coverage of the triangles is exact there. At $(12,5)$ the cap in the class $(3,25)$ is $73$, the case $N_3 = 41$ occurs, and both coverage counts must be tested.
+
+\subsection{Open Problems}\label{subsec:open-problems}
+
+\begin{openproblem}[A bivariate shadow enumerator at arity ten]\label{prob:n10-enumerator}
+Compute $\sum_{A \subseteq \binom{[9]}{3}} w^{|A|} x^{|\partial^+ A|}$ together with the non-star sectors, and use it to decide $(10,1)$ and $(10,2)$. By Remark~\ref{rem:n10-k1-split} this enumerator does not depend on $k$.
+\end{openproblem}
+
+\begin{openproblem}[Cover number two at $(10,2)$]\label{prob:n10-k2-tau2}
+Classify the intersecting families of $4$-subsets of $[10]$ with cover number $2$ and $59 \le i \le 70$ that are contained in no Hilton--Milner family, and evaluate the sector $c_3 \ge 1$ modulo $T_{\mathrm{new}}$ or $T_{\mathrm{direct}}$.
+\end{openproblem}
+
+\begin{openproblem}[The pairs $(11,1..3)$, $(12,1)$, and $(12,3..5)$]\label{prob:low-width}
+Execute the blueprint of Remark~\ref{rem:blueprint} with both coverage counts tested, and prove $D_n(k) \notin \mathbb{Z}$ for $(11, 1..3)$, $(12, 1)$, and $(12, 3..4)$.
+\end{openproblem}
+
+\begin{openproblem}[Stabilized arities beyond twelve]\label{prob:beyond-12}
+At $(13,12)$ and $(14,13)$ the bit capacity $2 \log_2 B$ (in bits, with $B = M'(n,k) - c$) of a modulus dividing $B^2$ exceeds $\log_2 q_{\max,\mathrm{loose}}(n,k)$ (bounded in bits in Table~\ref{tab:feasibility}). Determine whether the sectors at these pairs admit a degree-$2$ certificate, and prove $D_n(n-1) \notin \mathbb{Z}$ for every $n \ge 13$.
+\end{openproblem}
+
+\begin{remark}[Unexecuted follow-up directions]\label{rem:followup-leads}
+Three further directions arose from the structural tools above and remain unexecuted follow-up leads (none is proved as a certificate here). First, at $(10,2)$, combining Proposition~\ref{prop:degree-indep} with exact subtraction of the leading $c_2 = c_3 = 0$, $i \le 8$ contribution produces a centered quotient interval narrower than $q_{\max,\mathrm{tight}}(10,2)$, allowing a smaller modulus that eliminates every $c_2 = c_3 = 0$ family with $i \le 70$ and leaves only stars, Hilton--Milner subfamilies, and the unexecuted sectors with triple or edge generators. Second, at $(12,5)$, alternative degree-$3$ and degree-$2$ static parameter sets with fewer star orbits require explicit evaluation of the triangle sector and enlarge the $K_8$ cap in $(3,28)$ from $33$ to $105$ and $152$ respectively, so the $K_7$ shortcut stays disabled and both coverage counts must be tested. Third, along $n = 8 + 17t$ for $k \in \{4, 5, 6, 7\}$, the exceptional-cycle contribution on each fixed residue class of $t$ modulo $64$ can be represented by a bounded-degree polynomial over $\mathbb{F}_{17}$ without classifying every exceptional orbit individually.
+\end{remark}
+
+\subsection{Tool-Use Disclosure}\label{subsec:disclosure}
+
+Won Chul Yang designed the research program, formulated the theorems, and wrote the proofs. Large language models were used as tools for code development, proof checking, adversarial review of the mathematics and the programs, and manuscript editing. The finite certificates of Section~\ref{sec:closures} and the enumerations behind Theorems~\ref{thm:shadow-obstructions} and~\ref{thm:p17} were computed by the programs described in Appendix~\ref{app:artifact-map} in exact integer arithmetic and checked by an independent verification program. The manuscript has not undergone independent human peer review, and the author takes full responsibility for its contents.

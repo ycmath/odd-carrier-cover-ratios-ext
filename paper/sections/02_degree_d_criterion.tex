@@ -1,0 +1,99 @@
+\section{A Truncated Shifted-Fraction Criterion of Degree \texorpdfstring{$d$}{d}}\label{sec:degree-d}
+
+Fix a pair $(n,k)$ with $n \ge 4$, put $g = \gcd(e_{(k)}, n)$, and write the reduced modulus as $M'(n,k) = c + B$ with $c = 2n/g$ and $B = e_{(k)}/g$. Then $\gcd(c, B) = 1$, and every prime divisor of $B$ is odd and coprime to $c$. Put $S = \tilde{\Delta}(n,k) > 0$. If $D_n(k) \in \mathbb{Z}$, then $S = (c + B)\,q$ for an integer $q$ with $1 \le q \le q_{\max}$, where $q_{\max}$ is any upper bound on $S/M'(n,k)$ such as $q_{\max,\mathrm{loose}}(n,k)$. The criterion below excludes every such $q$ by a residue computation modulo a divisor $T$ of $B^d$.
+
+\subsection{Statement and Proof}\label{subsec:degree-d-proof}
+
+\begin{theorem}[Truncated shifted-fraction criterion of degree $d$]\label{thm:degree-d}
+Let $c, B, S$ be positive integers, let $d \ge 2$ be an integer, and let $q_{\max}$ be a positive integer. Let $T$ be a positive integer with $T \mid B^d$. Suppose that $S = S_{\mathrm{big}} + S_{\mathrm{small}} + S_{\mathrm{omitted}}$ with integers $S_{\mathrm{big}}, S_{\mathrm{small}}, S_{\mathrm{omitted}}$, and that integers $S_{\mathrm{red},j}$ for $1 \le j \le d-1$ satisfy
+\begin{enumerate}[label=\textup{(H\arabic*)},leftmargin=2.6em,itemsep=2pt]
+\item $S_{\mathrm{omitted}} \equiv 0 \pmod{T}$, and
+\item $B^j (S - S_{\mathrm{red},j}) \equiv 0 \pmod{T}$ for every $1 \le j \le d-1$.
+\end{enumerate}
+Let $R_{\mathrm{trunc}} \in \{0, \dots, T-1\}$ be the residue
+\begin{equation}\label{eq:rtrunc}
+  R_{\mathrm{trunc}} \equiv c^{d-1} S_{\mathrm{big}} + \sum_{j=1}^{d-1} (-1)^j c^{d-1-j} B^j S_{\mathrm{red},j} \pmod{T}.
+\end{equation}
+If $S = (c + B)\,q$ for an integer $q$, then
+\begin{equation}\label{eq:rtrunc-congruence}
+  R_{\mathrm{trunc}} \equiv c^d q - c^{d-1} S_{\mathrm{small}} \pmod{T}.
+\end{equation}
+Assume further the signed-sum bound
+\begin{equation}\label{eq:signed-sum-guard}
+  c^d q_{\max} + c^{d-1} |S_{\mathrm{small}}| < 2^{-1000}\,T.
+\end{equation}
+If $2^{-1000} < R_{\mathrm{trunc}}/T < 1 - 2^{-1000}$, then no integer $q$ with $1 \le q \le q_{\max}$ satisfies $S = (c + B)\,q$.
+\end{theorem}
+
+\begin{proof}
+Put $P_d(c, B) = \sum_{j=0}^{d-1} (-1)^j c^{d-1-j} B^j$. Telescoping gives $(c + B)\,P_d(c, B) = c^d - (-B)^d$, so $S = (c + B)\,q$ implies $P_d(c, B)\,S = c^d q - (-B)^d q \equiv c^d q \pmod{T}$ because $T \mid B^d$. The summand $j = 0$ of $P_d(c, B)\,S$ equals $c^{d-1}(S_{\mathrm{big}} + S_{\mathrm{small}} + S_{\mathrm{omitted}}) \equiv c^{d-1} S_{\mathrm{big}} + c^{d-1} S_{\mathrm{small}} \pmod{T}$ by (H1). For $1 \le j \le d-1$, (H2) gives $B^j S \equiv B^j S_{\mathrm{red},j} \pmod{T}$. Summing yields $P_d(c, B)\,S \equiv R_{\mathrm{trunc}} + c^{d-1} S_{\mathrm{small}} \pmod{T}$, which together with $P_d(c, B)\,S \equiv c^d q$ proves~\eqref{eq:rtrunc-congruence}.
+
+Let $1 \le q \le q_{\max}$ and put $X = c^d q - c^{d-1} S_{\mathrm{small}}$. The triangle inequality and~\eqref{eq:signed-sum-guard} give $|X| \le c^d q_{\max} + c^{d-1}|S_{\mathrm{small}}| < 2^{-1000}\,T$. By~\eqref{eq:rtrunc-congruence}, $R_{\mathrm{trunc}} \equiv X \pmod{T}$, so $R_{\mathrm{trunc}}/T$ lies in $[0, 2^{-1000})$ when $X \ge 0$ and in $(1 - 2^{-1000}, 1)$ when $X < 0$. Both alternatives contradict $2^{-1000} < R_{\mathrm{trunc}}/T < 1 - 2^{-1000}$.
+\end{proof}
+
+At $d = 2$ and with $S_{\mathrm{red},1} = S_{\mathrm{red}}$, the residue~\eqref{eq:rtrunc} equals the residue $c\,S_{\mathrm{big}} - B\,S_{\mathrm{red}}$ of \cite[Proposition~2.7(b)]{Yang2026R21v101}, and Theorem~\ref{thm:degree-d} replaces the congruence hypotheses there by (H1) and (H2).
+
+\begin{remark}[The signed sum is required]\label{rem:signed-sum-needed}
+Separate bounds $c^d q_{\max} < 2^{-1000}\,T$ and $c^{d-1}|S_{\mathrm{small}}| < 2^{-1000}\,T$ do not imply the conclusion when $S_{\mathrm{small}} < 0$. Take $c = 1$, $d = 2$, $B = T = 2^{1002}$, $q = q_{\max} = 3$, $S_{\mathrm{small}} = -3$, $S_{\mathrm{omitted}} = 0$, $S_{\mathrm{big}} = 3B + 6$, and $S_{\mathrm{red},1} = 0$. Then $S = (c + B)\,q$, both separate bounds read $3 < 4 = 2^{-1000}\,T$, and $R_{\mathrm{trunc}} = 6$ satisfies $2^{-1000} < 6/T < 1 - 2^{-1000}$ although $q = 3$ is an integer solution.
+\end{remark}
+
+\begin{lemma}[Bit margins]\label{lem:bit-margins}
+Let $T$ be odd, and let $\lambda, \mu_q, \mu_s$ be integers with $T \ge 2^{\lambda}$, $c^d q_{\max} \le 2^{\mu_q}$, and $c^{d-1}|S_{\mathrm{small}}| \le 2^{\mu_s}$. If $\lambda - \mu_q \ge 1{,}001$ and $\lambda - \mu_s \ge 1{,}001$, then~\eqref{eq:signed-sum-guard} holds.
+\end{lemma}
+
+\begin{proof}
+Both left sides are integers bounded by $2^{-1001}\,T$, and $2^{-1001}\,T$ is not an integer because $T$ is odd. Hence each is strictly smaller than $2^{-1001}\,T$, and their sum is strictly smaller than $2^{-1000}\,T$.
+\end{proof}
+
+We call $\lambda - \mu_q$ the $q$-side margin and $\lambda - \mu_s$ the tail margin of a certificate. These two margins are the quantities that enter the proof. All moduli in Section~\ref{sec:closures} are products of odd prime powers.
+
+\begin{remark}[Local degrees and gluing]\label{rem:hybrid-degree}
+Write $T = \prod_p p^{e_p}$ and $b_p = v_p(B) \ge 1$. Hypothesis (H2) is local, and in the channel $p^{e_p}$ it states $S_{\mathrm{red},j} \equiv S \pmod{p^{\max(0,\, e_p - j b_p)}}$. It is vacuous for $j \ge d_p = \lceil e_p / b_p \rceil$, and $T \mid B^d$ holds exactly when $d_p \le d$ for every $p$. The local degree $d_p$ may therefore differ between channels, and the residues $S_{\mathrm{red},j} \bmod p^{e_p}$ chosen channel by channel glue to integers by the Chinese remainder theorem.
+\end{remark}
+
+\begin{remark}[Asymmetric tails and the diagnostic residue]\label{rem:diagnostic}
+If $\sigma_- \le S_{\mathrm{small}} \le \sigma_+$, then every admissible $q$ gives $X \in [c^d - c^{d-1}\sigma_+,\; c^d q_{\max} - c^{d-1}\sigma_-]$, and it suffices to certify that $R_{\mathrm{trunc}}/T$ avoids the scaled interval $[(c^d - c^{d-1}\sigma_+)/T,\; (c^d q_{\max} - c^{d-1}\sigma_-)/T]$ reduced modulo $1$. When $\gcd(c, T) = 1$, the residue $q_{0,\mathrm{trunc}} \equiv c^{-d} R_{\mathrm{trunc}} \pmod{T}$ coincides with the unique residue $q_0$ solving $(c + B)\,q_0 \equiv S \pmod{T}$ whenever $S_{\mathrm{small}} = 0$. For $S_{\mathrm{small}} \ne 0$ we report $q_{0,\mathrm{trunc}}$ only as a checksum. The exclusion uses the bracket of $R_{\mathrm{trunc}}/T$ and the two margins of Lemma~\ref{lem:bit-margins}.
+\end{remark}
+
+\begin{proposition}[Degree-independent shifted-fraction criterion]\label{prop:degree-indep}
+Let $c, B, S, T$ be positive integers, write $M' = c + B$, and assume $\gcd(M', T) = 1$. Suppose that $S = S_{\mathrm{big}} + S_{\mathrm{small}} + S_{\mathrm{omitted}}$ with integers satisfying $S_{\mathrm{omitted}} \equiv 0 \pmod{T}$ and $\sigma_- \le S_{\mathrm{small}} \le \sigma_+$. Put $L = T / \gcd(B, T)$, let $Z$ be any integer with $Z \equiv S \pmod{L}$, and let $R \in \{0, \dots, T-1\}$ satisfy
+\begin{equation}\label{eq:r-deg-indep}
+  R \equiv S_{\mathrm{big}} - B\,(M')^{-1} Z \pmod{T},
+\end{equation}
+where $(M')^{-1}$ denotes the multiplicative inverse of $M'$ modulo $T$ (or modulo $L$, since $T \mid B L$).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item If $S = M' q$ for an integer $q$, then $R \equiv c q - S_{\mathrm{small}} \pmod{T}$. Consequently, for any integers $q_{\min} \le q_{\max}$, if
+\begin{equation}\label{eq:r-deg-indep-interval}
+  R \notin [c q_{\min} - \sigma_+,\; c q_{\max} - \sigma_-] \pmod{T},
+\end{equation}
+then no integer $q \in [q_{\min}, q_{\max}]$ satisfies $S = M' q$.
+\item Whenever $T \mid B^d$ for an integer $d \ge 2$ and integers $S_{\mathrm{red},j}$ satisfy \textup{(H2)} of Theorem~\ref{thm:degree-d}, the residue~\eqref{eq:rtrunc} satisfies $R_{\mathrm{trunc}} \equiv c^{d-1} R \pmod{T}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $B L = T \cdot (B / \gcd(B, T))$ is divisible by $T$, the product $B\,(M')^{-1} Z \bmod T$ depends only on $(M')^{-1} \bmod L$ and $Z \bmod L$, so $B\,(M')^{-1} Z \equiv B\,(M')^{-1} S \pmod{T}$. For~(i), assuming $S = M' q$ and $T \mid S_{\mathrm{omitted}}$, we obtain
+\[
+  R \equiv (S - S_{\mathrm{small}}) - B\,(M')^{-1} S
+    = (M' - B)\,(M')^{-1} (M' q) - S_{\mathrm{small}}
+    \equiv c q - S_{\mathrm{small}} \pmod{T}.
+\]
+Every $q \in [q_{\min}, q_{\max}]$ satisfies $c q_{\min} - \sigma_+ \le c q - S_{\mathrm{small}} \le c q_{\max} - \sigma_-$, so~\eqref{eq:r-deg-indep-interval} excludes all such $q$. For~(ii), with $P_d(c, B)$ as in the proof of Theorem~\ref{thm:degree-d}, telescoping gives
+\[
+  M' \sum_{j=1}^{d-1} (-1)^j c^{d-1-j} B^j = (c^d - (-B)^d) - c^{d-1}(c + B) \equiv -c^{d-1} B \pmod{T}
+\]
+because $T \mid B^d$. Multiplying by $(M')^{-1} S$ modulo $T$ and applying \textup{(H2)} yields
+\[
+  R_{\mathrm{trunc}} \equiv c^{d-1} S_{\mathrm{big}} + \sum_{j=1}^{d-1} (-1)^j c^{d-1-j} B^j S \equiv c^{d-1}\bigl(S_{\mathrm{big}} - B\,(M')^{-1} S\bigr) \equiv c^{d-1} R \pmod{T}.\qedhere
+\]
+\end{proof}
+
+Proposition~\ref{prop:degree-indep} removes the hypothesis $T \mid B^d$, all red levels beyond the single congruence modulo $L$, and the multiplier $c^{d-1}$ on the exclusion interval, and allows arbitrary intervals $[q_{\min}, q_{\max}]$. As a strict improvement example, take $c = 8$, $B = 9$ (so $M' = 17$), $T = 81$, $S = S_{\mathrm{big}} = 35$, $S_{\mathrm{small}} = S_{\mathrm{omitted}} = 0$ ($\sigma_- = \sigma_+ = 0$), and $1 \le q \le 3$. Then $L = 9$, $Z = 8$, $17^{-1} \equiv 8 \pmod{9}$, and $R \equiv 35 - 9 \cdot 8 \cdot 8 \equiv 26 \pmod{81}$, which lies outside $[8, 24] \pmod{81}$ and excludes all $q \in \{1, 2, 3\}$. Under degree $d = 2$ with $S_{\mathrm{red},1} = 8$, Theorem~\ref{thm:degree-d} gives $R_{\mathrm{trunc}} \equiv 8 \cdot 35 - 9 \cdot 8 \equiv 46 \equiv 8 \cdot 26 \pmod{81}$, while the interval $[64, 192] \pmod{81}$ contains $127 \equiv 46 \pmod{81}$. The arithmetic tradeoff is that Proposition~\ref{prop:degree-indep} requires inverting $M'$ modulo $L$, which can be the dominant operation for very large channels, whereas Theorem~\ref{thm:degree-d} avoids modular inversion and is used for the large-channel certificates of Theorems~\ref{thm:n11-k4} and~\ref{thm:n12-k6-k10}.
+
+\subsection{Arithmetic Conventions for the Certificates}\label{subsec:conventions}
+
+All bit-length comparisons use integer logarithm brackets. For an odd prime $p$ and $D_{\mathrm{LOG}} = 100{,}000$, the integers $\mathrm{lo}_p = \lfloor D_{\mathrm{LOG}} \log_2 p \rfloor$ and $\mathrm{hi}_p = \mathrm{lo}_p + 1$ satisfy $2^{\mathrm{lo}_p} \le p^{D_{\mathrm{LOG}}} < 2^{\mathrm{hi}_p}$, and summing $e_p\,\mathrm{lo}_p$ or $e_p\,\mathrm{hi}_p$ over a factorization with outward rounding gives certified lower and upper bit bounds. For the modulus, quotient, and tail bounds (and resulting margins) of the finite certificates in Theorems~\ref{thm:n11-k4} and~\ref{thm:n12-k6-k10} and the $k = 11$ replay of Remark~\ref{rem:k11-consistency}, every bound is cross-checked at $D_{\mathrm{LOG}} = 150{,}000$. The feasibility survey of Table~\ref{tab:feasibility}, the blueprint of Remark~\ref{rem:blueprint}, and the auxiliary bounds of Section~\ref{subsec:shadow} use the single stated scale ($D_{\mathrm{LOG}} = 100{,}000$ or $D_{\mathrm{LOG}} = 10^6$) or exact high-precision arithmetic.
+
+For each modulus $T = \prod_i M_i$ with prime-power channels $M_i$, the fraction $R_{\mathrm{trunc}}/T$ is recovered modulo $1$ as $\sum_i \beta_i/M_i$ with $\beta_i \equiv R_{\mathrm{trunc}}\,(T/M_i)^{-1} \pmod{M_i}$, evaluated on the dyadic grid $2^{-1024}\mathbb{Z}$ with outward rounding. The result is an integer pair $\ell < h$ with $\ell\,2^{-1024} \le R_{\mathrm{trunc}}/T < h\,2^{-1024}$ (setting $h = \ell + s$ for $s$ channels). Each printed decimal bracket below contains this dyadic interval, and its distance to $\mathbb{Z}$ exceeds the printed power of $2$.
+
+No integer $A(k,m)$ with $m \ge 9$ is formed at any stage. Every such factor enters through its prime-exponent vector, through the logarithm brackets above, or through its residue modulo a prime power dividing $T$, computed by modular exponentiation of the factors $2b+1$ in~\eqref{eq:Akm-def}. This isolated-block condition concerns the integers $A(k,m)$ themselves. A folded channel modulus can be larger than $A(k,9)$. At $(11,4)$, in the class $(8,1)$, the channel of $p = 7$ has modulus $7^{725764}$ with $\log_2 7^{725764} \in [2{,}037{,}473,\; 2{,}037{,}481]$ at $D_{\mathrm{LOG}} = 100{,}000$ (exact floor $2{,}037{,}477$), while $\log_2 A(4,9) \in [1{,}407{,}865,\; 1{,}407{,}873]$ (exact floor $1{,}407{,}867$). At $(12,6)$, in the class $(3,20)$, the channel of $p = 3$ has modulus $3^{3154174}$ with $\log_2 3^{3154174} \in [4{,}999{,}239,\; 4{,}999{,}272]$ (exact floor $4{,}999{,}247$), while $\log_2 A(6,9) \in [1{,}870{,}939,\; 1{,}870{,}949]$ (exact floor $1{,}870{,}942$).

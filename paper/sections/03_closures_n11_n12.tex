@@ -1,0 +1,192 @@
+\section{Closures at Arities Eleven and Twelve}\label{sec:closures}
+
+\subsection{Sector Structure}\label{subsec:sectors}
+
+We use the covering-graph formulation of \cite[Section~2.1]{Yang2026R21v101}. The covering sum $d_{\mathrm{inact}}(n,k)$ is a weighted sum over intersecting families $\mathcal{F}$ of subsets $X \subseteq [n]$ with $2 \le |X| \le n-2$, and $\mathcal{F}_s$ denotes the members of size $s$. After the members of size strictly below $n/2$ are fixed, each admissible upper set of size $m > n/2$ (meeting every fixed lower member) contributes an independent factor $a_m = 1 + w_m$. When $n$ is even, the middle-layer subsets of size $n/2$ partition into $\frac{1}{2}\binom{n}{n/2}$ complementary pairs $\{X, [n] \setminus X\}$. Because the fixed lower part is intersecting, no pair has both members blocked, and no intersecting extension selects both members of a pair. Each pair with one blocked member contributes $a_{n/2} = 1 + w_{n/2}$, and each pair with neither member blocked contributes $1 + 2w_{n/2} = 2a_{n/2} - 1$. Dividing by $G_n(k)$ leaves the normalized exponent $e_m$ of $a_m$ for $m > n/2$. The normalized contribution of a family is therefore a monomial in the $a_m$ and $w_m$ (together with $2a_{n/2} - 1$ for even $n$). A family with $v_p(\text{contribution}) \ge e_p(T)$ in every channel $p^{e_p(T)}$ of a modulus $T$ vanishes modulo $T$.
+
+The graph $\mathcal{F}_2$ is intersecting, so it is empty, a triangle $K_3$, or a star with $r \ge 1$ rays. For $r \ge 2$ the star center is unique. For a single edge $\mathcal{F}_2 = \{\{u, v\}\}$, the triples through exactly one of $u$ or $v$ form two cross-intersecting graphs $G_u$ and $G_v$ on $[n] \setminus \{u, v\}$. When exactly one of $G_u, G_v$ is nonempty, we define the star center to be that unique nonempty endpoint. The cases $G_u = G_v = \emptyset$ and both nonempty are treated directly by cross-intersection and assigned to the vanishing sector $S_{\mathrm{omitted}}$ below (together with one-sided families having $m \ge 20$ at $n = 11$). For a star sector with center $v$ and $r \ge 0$ rays, the residual set has $t = n - 1 - r$ vertices, and the class $(r, m)$ collects the families whose triples through $v$ omit exactly $m$ of the $\binom{t}{2}$ residual pairs. Within a class, the families are evaluated over the orbits of the residual graph under the symmetric group $S_t$. A class is big when its contribution is evaluated exactly into $S_{\mathrm{big}}$ and satisfies $B\,S_{\mathrm{class}} \equiv 0 \pmod{T}$, omitted when it vanishes modulo $T$, and small otherwise. Explicitly, $S_{\mathrm{small}}$ equals the sum of the contributions of all small classes, plus the normalized contribution of the triangle sector $\mathcal{F}_2 = K_3$ when it does not vanish modulo $T$, minus $\tilde{d}_{\mathrm{act}}(n,k)$. A small class is retained as red at level $j$ when a conservative lower bound on $v_p(B^j S_{\mathrm{class}})$ falls below $e_p(T)$ for at least one channel $p$ of $T$. Retained red classes at level $j$, together with $-\tilde{d}_{\mathrm{act}}(n,k)$, form the subsum $S_{\mathrm{red},j}$ of Theorem~\ref{thm:degree-d}. Because every unretained small class satisfies $B^j S_{\mathrm{class}} \equiv 0 \pmod{T}$, and including a class whose exact multiple $B^j S_{\mathrm{class}}$ vanishes modulo $T$ leaves $B^j(S - S_{\mathrm{red},j}) \bmod T$ unchanged, this conservative rule preserves (H2).
+
+\subsection{Arity Eleven at Width Four}\label{subsec:n11-k4}
+
+\begin{theorem}[Non-integrality of $D_{11}(4)$]\label{thm:n11-k4}
+For $(n,k) = (11,4)$, one has $\gcd(A(4,10), 11) = 1$, $M'(11,4) = M(11,4) = 22 + B$ with $B = A(4,10) = 3^{4365952} \cdot 5^{130816} \cdot 7^{1194240}$, and $D_{11}(4) \notin \mathbb{Z}$. Consequently $D_{11}(k) \notin \mathbb{Z}$ for every $k \ge 4$.
+\end{theorem}
+
+\begin{proof}
+The exponents of $B$ follow from~\eqref{eq:Akm-def} with $S(10,1) = 1$, $S(10,2) = 511$, $S(10,3) = 9330$, and $S(10,4) = 34105$, the factor $9 = 3^2$ contributing $2 \cdot 34105 \cdot 2^6$ to $v_3$. Table~\ref{tab:n11-valuations} lists the valuations of $a_m = A(4,m)$ for $7 \le m \le 10$. Integer logarithm brackets give $\log_2 A(4,9) \in [1{,}407{,}865,\; 1{,}407{,}873]$ (exact floor $1{,}407{,}867$), $\log_2 B \in [10{,}576{,}253,\; 10{,}576{,}311]$, and $q_{\max,\mathrm{loose}}(11,4) \le 2^{16260798}$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Valuations $v_p(a_m)$ of $a_m = A(4,m)$ for $7 \le m \le 10$ in the three channels of the moduli $T_1 \mid T_2 \mid B^4$.}
+\label{tab:n11-valuations}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Block $a_m$ & $v_3(a_m)$ & $v_5(a_m)$ & $v_7(a_m)$ \\
+\midrule
+$m = 7$ & $5{,}664$ & $2{,}016$ & $4{,}816$ \\
+$m = 8$ & $54{,}560$ & $8{,}128$ & $30{,}912$ \\
+$m = 9$ & $497{,}536$ & $32{,}640$ & $193{,}600$ \\
+$m = 10$ & $4{,}365{,}952$ & $130{,}816$ & $1{,}194{,}240$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We apply Theorem~\ref{thm:degree-d} with $c = 22$, $d = 4$, and the nested moduli
+\begin{align*}
+  T_2 &= 3^{5507900} \cdot 5^{424500} \cdot 7^{2360600}, \\
+  T_1 &= 3^{5507000} \cdot 5^{424000} \cdot 7^{2360000},
+\end{align*}
+with $\log_2 T_2 \in [16{,}342{,}486,\; 16{,}342{,}570]$ and $\log_2 T_1 \in [16{,}338{,}214,\; 16{,}338{,}298]$.
+Their local degrees are $(d_3, d_5, d_7) = (2, 4, 2)$, so $T_1 \mid T_2 \mid B^4$ by Remark~\ref{rem:hybrid-degree}, and (H2) is vacuous at $j \ge 2$ in the channels $p \in \{3, 7\}$.
+
+The sectors split as follows. If $r_2 = 0$ and $|\mathcal{F}_3| \le 31$, the family keeps the factor $a_9^{10} a_8^{e_8}$ with $e_8 = 45 - |\mathcal{F}_3| \ge 14$, and $10\,v_p(a_9) + 14\,v_p(a_8)$ exceeds $e_p(T_2)$ by $(231{,}300;\, 15{,}692;\, 8{,}168)$ for $p = (3, 5, 7)$. If $r_2 = 0$ and $|\mathcal{F}_3| \ge 32$, the Hilton--Milner bound $\binom{10}{2} - \binom{7}{2} + 1 = 25 < 32$ \cite{HiltonMilner1967} places $\mathcal{F}_3$ in a unique vertex star, which gives the classes $(0, m)$ with $m \le 13$. If $\mathcal{F}_2 = \{\{u, v\}\}$, the triples through exactly one of $u, v$ form cross-intersecting graphs $G_u, G_v$ on the other $9$ vertices, with $e_9 = 9$ and $e_8 = 36 - |G_u| - |G_v|$. When $G_u = G_v = \emptyset$, one has $e_8 = 36 \ge 20$. When both are nonempty, the Hilton--Milner bound for cross-intersecting families \cite{HiltonMilner1967} gives $|G_u| + |G_v| \le \binom{9}{2} - \binom{7}{2} + 1 = 16$, hence $e_8 \ge 20$. When exactly one of $G_u, G_v$ is nonempty, we define the center to be that unique nonempty endpoint and put $m = 36 - |G_u| - |G_v|$ for the number of omitted residual pairs. Those one-sided families with $m \ge 20$ likewise satisfy $e_8 = m \ge 20$. In all three cases ($G_u = G_v = \emptyset$, both nonempty, and one-sided with $m \ge 20$), $9\,v_p(a_9) + 20\,v_p(a_8)$ exceeds $e_p(T_2)$ by $(61{,}124;\, 31{,}820;\, 40)$, so these families vanish modulo $T_2$ and are assigned to $S_{\mathrm{omitted}}$. The remaining one-sided families have a unique center and give the classes $(1, m)$ with $m \le 19$. For $\mathcal{F}_2 = K_3$, the whole sector has the normalized contribution $165\,w_2^3 a_3^{25} a_4^{92} a_5^{196} a_6^{14} a_7^{28} a_8^{20} a_9^7$ of at most $14{,}653{,}543$ bits, which we place in $S_{\mathrm{small}}$. Since $v_p(B) + 7\,v_p(a_9) + 20\,v_p(a_8)$ exceeds $e_p(T_2)$ by $(3{,}432{,}004;\, 97{,}356;\, 807{,}080)$, the triangle sector is annihilated by $B^j$ for every $j \ge 1$. The star sectors with $2 \le r \le 10$ have a unique center and give the classes $(r, m)$ with $m \le \binom{10 - r}{2}$. The $r_2 = 0$ families with $|\mathcal{F}_3| \le 31$ and the three vanishing single-edge cases form $S_{\mathrm{omitted}}$, and no class is omitted.
+
+The $127$ classes partition as follows.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item The $16$ big classes $(0, 10..13)$, $(1, 16..19)$, and $(2, 21..28)$ are evaluated over $59{,}963$ orbits under $S_{10}$, $126{,}833$ orbits under $S_9$, and $215$ orbits under $S_8$, a total of $187{,}011$ orbits. Every big class satisfies $B\,S_{\mathrm{class}} \equiv 0 \pmod{T_2}$ and vanishes in the channel $p = 5$. The classes $(2, 21..28)$ contain the $8$ orbits $K_7 + d$ ($0 \le d \le 7$), denoting $K_7$ plus $d$ edges to the eighth residual vertex, so that $d = 6$ is $K_8 - e$ and $d = 7$ is $K_8$. Letting $s$ count the chosen outer blocks dual to $7$-cliques, the $K_8$ survival caps on $e_7$ for $s = 0, \dots, 8$ are $(-1, 8, 17, 27, 37, 46, 56, 65, 75)$. On $K_8$, the branch $s = 0$ vanishes directly, while $s \in \{1, 2, 3\}$ satisfy $e_7 \ge 28 > 8$ (by $10$-regular bipartite containment between the $21$ remaining $6$-sets and $21$ uncovered triangles), $e_7 \ge 22 > 17$, and $e_7 \ge 28 > 27$, leaving $s \in \{4, \dots, 8\}$. All $8$ orbits were checked at five random points modulo $2^{61} - 1$ against literal enumeration on the ground set $[11]$. The checks use the production branch caps for $K_8$, $K_8 - e$, and $K_7 + 5$ ($s = 0$ cap $17$ and $s = 1$ cap $27$), and for $K_7 + d$ ($0 \le d \le 4$) they use the production $s = 1$ caps $75, 65, 55, 46, 36$ with the reduced $s = 0$ cap $12$ (in place of the production $s = 0$ caps $65, 55, 46, 36, 27$).
+\item The $111$ remaining classes are small, and $S_{\mathrm{small}}$ equals their sum plus the triangle-sector contribution minus $\tilde{d}_{\mathrm{act}}(11,4)$. The largest is $(1, 15)$ with at most $16{,}307{,}723$ bits, and $22^3 |S_{\mathrm{small}}| \le 2^{16307745}$ (both the triangle sector and $\tilde{d}_{\mathrm{act}}(11,4)$ lie below this class bound).
+\item The conservative retention test (using the forced $a_9$, $a_8$, and $a_3$ factors) retains $52$ red classes at level $1$, namely $(2, 0..3)$, $(3, 0..8)$, $(4, 0..12)$, $(5, 0..10)$, $(6, 0..6)$, $(7, 0..3)$, $(8, 0..1)$, $(9, 0)$, and $(10, 0)$, with $457$ orbits in total. It retains $12$ red classes at level $2$, namely $(6, 0..3)$, $(7, 0..3)$, $(8, 0..1)$, $(9, 0)$, and $(10, 0)$, and $1$ red class at level $3$, namely $(10, 0)$, in the channel $p = 5$ only. For several retained candidates ($11$ at level $1$ and $3$ at level $2$), the product $B^j S_{\mathrm{class}}$ vanishes modulo $T_2$ once common $a_4$ and $a_5$ factors are included, preserving (H2). Every small class outside the level-$j$ retained list satisfies $B^j S_{\mathrm{class}} \equiv 0 \pmod{T_2}$.
+\end{enumerate}
+Setting $S_{\mathrm{red},j}$ to the red classes at level $j$ minus $\tilde{d}_{\mathrm{act}}(11,4)$ satisfies (H1) and (H2) for $T \in \{T_1, T_2\}$.
+
+With $22^4 \le 2^{18}$, the bound $c^d q_{\max,\mathrm{loose}} \le 2^{16260816}$ holds, and Table~\ref{tab:margins} lists the resulting margins. The smallest are $77{,}398$ bits on the $q$-side and $30{,}469$ bits on the tail, both under $T_1$. Lemma~\ref{lem:bit-margins} gives~\eqref{eq:signed-sum-guard}. Table~\ref{tab:brackets} gives the brackets of $R_{\mathrm{trunc}}/T$, which lie at distance greater than $2^{-2}$ under $T_2$ and greater than $2^{-4}$ under $T_1$ from $\mathbb{Z}$. The residues computed modulo $T_2$ reduce channel by channel to those computed modulo $T_1$ in all three channels. Theorem~\ref{thm:degree-d} gives $D_{11}(4) \notin \mathbb{Z}$, and \cite[Proposition~3.4 and Section~3.4]{Yang2026R21v101} gives $D_{11}(k) \notin \mathbb{Z}$ for $k \ge 5$.
+\end{proof}
+
+\subsection{Arity Twelve at Widths Six to Ten}\label{subsec:n12}
+
+\begin{theorem}[Non-integrality of $D_{12}(k)$ for $6 \le k \le 10$]\label{thm:n12-k6-k10}
+For every $k \in \{6, 7, 8, 9, 10\}$, one has $\gcd(A(k,11), 12) = 3$, $M'(12,k) = E + 8$ with $E = A(k,11)/3$, and $D_{12}(k) \notin \mathbb{Z}$. Consequently $D_{12}(k) \notin \mathbb{Z}$ for every $k \ge 6$.
+\end{theorem}
+
+\begin{proof}
+We apply Theorem~\ref{thm:degree-d} with $c = 8$, $B = E$, and $d = 2$, so that $M'(12,k)\,q = S$ becomes $(8 - E)\,S = (64 - E^2)\,q$. For $7 \le k \le 10$ we use the moduli of \cite[Theorem~3.5]{Yang2026R21v101},
+\begin{align*}
+  T_*  &= 3^{47000000} \cdot 5^{2229000} \cdot 7^{13504000} \cdot 11^{13450000} \cdot 13^{3409000}, \\
+  T_*' &= 3^{46998000} \cdot 5^{2228500} \cdot 7^{13503000} \cdot 11^{13449000} \cdot 13^{3408500},
+\end{align*}
+with $\log_2 T_* \in [176{,}723{,}233,\; 176{,}724{,}030]$ and $\log_2 T_*' \in [176{,}710{,}785,\; 176{,}711{,}582]$, and for $k = 6$ the moduli
+\begin{align*}
+  T_{*,6}  &= 3^{48300000} \cdot 5^{1047000} \cdot 7^{13504000} \cdot 11^{13902000} \cdot 13^{3493000}, \\
+  T_{*,6}' &= 3^{48299000} \cdot 5^{1046800} \cdot 7^{13503500} \cdot 11^{13901500} \cdot 13^{3492800},
+\end{align*}
+with $\log_2 T_{*,6} \in [177{,}913{,}670,\; 177{,}914{,}473]$ and $\log_2 T_{*,6}' \in [177{,}907{,}747,\; 177{,}908{,}551]$.
+For every $k \in \{6, \dots, 11\}$ the local degrees are $(d_3, d_5, d_7, d_{11}, d_{13}) = (2, 2, 2, 1, 1)$, so the lower modulus divides the higher one, which divides $E^2$. Write $T$ for either modulus of the relevant width.
+
+Four sectors vanish modulo $T$. If $r_2 = 0$, every family keeps $11$ free $10$-sets. When $|\mathcal{F}_3| \le 47$, the valuation $11\,v_p(a_{10}) + 8\,v_p(a_9)$ reaches $e_p(T)$. When $|\mathcal{F}_3| \ge 48$, the Hilton--Milner bound $\binom{11}{2} - \binom{8}{2} + 1 = 28 < 48$ places $\mathcal{F}_3$ in a star at a vertex $v$, and a $4$-, $5$-, or $6$-set avoiding $v$ misses $21$, $15$, or $10$ centered triples, hence at least $14$, $8$, or $3$ members of $\mathcal{F}_3$. Every member of size $4$, $5$, or $6$ therefore contains $v$, and the valuations $11\,v_p(a_{10}) + 3\,v_p(a_9) + 462\,v_p(a_6)$ for $48 \le |\mathcal{F}_3| \le 52$ and $11\,v_p(a_{10}) + 165\,v_p(a_4) + 330\,v_p(a_5) + 462\,v_p(a_6)$ for $53 \le |\mathcal{F}_3| \le 55$ reach $e_p(T)$. If $\mathcal{F}_2 = K_3$, every member of size $3$, $4$, or $5$ contains two vertices of the triangle, the normalized exponents are $(e_{10}, e_9, e_8, e_7) = (8, 27, 48, 42)$, and $8\,v_p(a_{10}) + 27\,v_p(a_9) + 48\,v_p(a_8) + 42\,v_p(a_7)$ reaches $e_p(T)$. In the single-edge sector $\mathcal{F}_2 = \{\{u, v\}\}$, let $G_u, G_v$ be the cross-intersecting graphs on the remaining $10$ vertices formed by the triples through exactly one of $u, v$, so that $e_{10} = 10$ and $e_9 = 45 - |G_u| - |G_v|$. When $G_u = G_v = \emptyset$, one has $e_9 = 45$. When both $G_u$ and $G_v$ are nonempty, cross-intersection \cite{HiltonMilner1967} gives $|G_u| + |G_v| \le \binom{10}{2} - \binom{8}{2} + 1 = 18$, hence $e_9 \ge 27$. Both cases satisfy $10\,v_p(a_{10}) + 27\,v_p(a_9) \ge e_p(T)$ and are assigned directly to the vanishing sector $S_{\mathrm{omitted}}$. When exactly one of $G_u, G_v$ is nonempty, we define the center to be that unique nonempty endpoint, yielding a centered star family in $(1, m)$ with $m \le 44$ and no triple avoiding the center. In the two-ray star sector ($r = 2$), the center is unique, and a triple avoiding the center leaves $e_9 \ge 27$ \cite[proof of Theorem~3.5]{Yang2026R21v101}, so $9\,v_p(a_{10}) + 27\,v_p(a_9)$ reaches $e_p(T)$. In the star sector with $r = 3$ and rays $\{0,1\}, \{0,2\}, \{0,3\}$, a triple avoiding the center equals $\{1, 2, 3\}$ and meets no residual centered triple $\{0, a, b\}$ with $a, b \in \{4, \dots, 11\}$, so $\{1, 2, 3\}$ is the only triple generator outside the upward closure of the rays. Every admissible member of size $4$ or $5$ then lies in the upward closure of $\mathcal{F}_2 \cup \{\{1,2,3\}\}$, so the normalized exponents are $(8, 27, 48, 42)$ as for the triangle, and the same valuation reaches $e_p(T)$. All inequalities hold in the five channels for every $k \in \{6, \dots, 11\}$, with smallest surplus $260$ valuation units, attained in the channel $p = 7$ for $6 \le k \le 9$ (more than $729$ bits), rising to $271$ valuation units for $k \in \{10, 11\}$.
+
+The remaining families are centered stars with a unique center, forming the $175$ classes $(1, m)$ with $m \le 44$ and $(r, m)$ with $2 \le r \le 11$ and $m \le \binom{11 - r}{2}$. Appending the empty-graph index $(1, 45)$ (whose families have $G_u = G_v = \emptyset$ and already lie in $S_{\mathrm{omitted}}$ modulo $T$) yields the $176$ indexed classes $(r, m)$ with $1 \le r \le 11$ and $m \le \binom{11 - r}{2}$ below.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item At $k = 6$ there are $16$ big classes $(1, 5..8)$, $(2, 13..17)$, and $(3, 20..26)$, evaluated over $685 + 108{,}058 + 434 = 109{,}177$ orbits, together with $58$ omitted and $102$ small classes. The class $(3, 21 + d)$ contains the orbit $K_7 + d$ for $0 \le d \le 5$, evaluated with the corrected enumeration of \cite[Remark~3.6]{Yang2026R21v101} under the caps $e_8 \le 118, 98, 78, 58, 39, 19$, and the orbits $K_8 - e$ and $K_8$ vanish. The largest small class is $(3, 19)$ with at most $177{,}180{,}244$ bits, and $8\,|S_{\mathrm{small}}| \le 2^{177180255}$.
+\item At each $k \in \{7, \dots, 11\}$ there are $10$ big classes $(1, 4..6)$, $(2, 12..14)$, and $(3, 19..22)$, evaluated over $103 + 31{,}730 + 794 = 32{,}627$ orbits, together with $67$ omitted and $99$ small classes. The $2$ orbits containing $K_7$ use the corrected enumeration of $1{,}254$ subcases, and the big classes carry $1{,}674$ distinct class-indexed tuples $(r, m, e_8, e_7, z)$ with nonzero coefficients. The largest small class is $(2, 11)$, with $8\,|S_{\mathrm{small}}| \le 2^{\mu_s}$ for the values $\mu_s$ of Table~\ref{tab:margins}. The bound on $|S_{\mathrm{small}}|$ covers every class outside the big and omitted lists.
+\item At every $k \in \{6, \dots, 11\}$, the conservative retention test retains the $14$ red classes $(7, 0..5)$, $(8, 0..3)$, $(9, 0..1)$, $(10, 0)$, and $(11, 0)$ at level $1$. Every unretained small class is annihilated by $E$ modulo $T$, and every big class satisfies $E\,S_{\mathrm{class}} \equiv 0 \pmod{T}$.
+\end{enumerate}
+Setting $S_{\mathrm{small}}$ to the sum of the small classes minus $\tilde{d}_{\mathrm{act}}(12,k)$ and $S_{\mathrm{red},1}$ to the $14$ red classes minus $\tilde{d}_{\mathrm{act}}(12,k)$ satisfies (H1) and (H2), and Theorem~\ref{thm:degree-d} gives $R_{\mathrm{trunc}} \equiv 64\,q - 8\,S_{\mathrm{small}} \pmod{T}$.
+
+Table~\ref{tab:margins} lists the certificate ceilings, the bounds $\mu_q$ on $64\,q_{\max,\mathrm{loose}}$ and $\mu_s$ on $8\,|S_{\mathrm{small}}|$, and the margins against the lower bounds of $\log_2 T$. The smallest margin is $8{,}206$ bits, on the $q$-side at $k = 6$ under $T_{*,6}'$, so Lemma~\ref{lem:bit-margins} gives~\eqref{eq:signed-sum-guard} for all ten moduli. Table~\ref{tab:brackets} gives brackets of $R_{\mathrm{trunc}}/T$ at distance greater than $2^{-8}$ from $\mathbb{Z}$, and the residues modulo the higher and lower moduli agree channel by channel. Theorem~\ref{thm:degree-d} gives $D_{12}(k) \notin \mathbb{Z}$ for $6 \le k \le 10$, and \cite[Theorem~3.5]{Yang2026R21v101} covers $k \ge 11$.
+\end{proof}
+
+\begin{remark}[Cross-version consistency replay at width eleven]\label{rem:k11-consistency}
+The engine for $7 \le k \le 10$ shares approximately $93.1\%$ of its source lines with the Release~21 version~1.0.1 engine (including the transform, standard-orbit, and bipartite dynamic-programming routines), so running it at $k = 11$ serves as a cross-version consistency replay. Separate implementation checks are provided by the literal ground-set enumerations summarized in Appendix~\ref{app:artifact-map}. At $k = 11$ it gives $R_{\mathrm{trunc}}(T_*) \equiv 355472420$ and the diagnostic residues $q_{0,\mathrm{trunc}} \equiv 342914800$ under $T_*$ and $960231448$ under $T_*'$ modulo $10^9 + 7$, the values printed in the proof of \cite[Theorem~3.5]{Yang2026R21v101}, with the same margins $619{,}803$ and $607{,}355$ bits on the $q$-side and $22{,}969$ and $10{,}521$ bits on the tail. Since $a_m$ for $m \le 10$ stabilizes at $k \ge 10$, the big-class residues at $k = 10$ and $k = 11$ agree in all five channels.
+\end{remark}
+
+\begin{table}[!htbp]
+\centering
+\caption{Certificate ceilings and bit margins. Here $\mu_q$ bounds $\log_2(c^d q_{\max,\mathrm{loose}})$ and $\mu_s$ bounds $\log_2(c^{d-1}|S_{\mathrm{small}}|)$. Margins are listed under the higher and the lower modulus, and the row $(12,11)$ is the cross-version consistency replay of Remark~\ref{rem:k11-consistency}.}
+\label{tab:margins}
+\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Pair $(n,k)$ & $q_{\max,\mathrm{loose}}$ (bits) & $\mu_q$ & $\mu_s$ & $q$-side margin (bits) & Tail margin (bits) \\
+\midrule
+$(11, 4)$ & $16{,}260{,}798$ & $16{,}260{,}816$ & $16{,}307{,}745$ & $81{,}670$ / $77{,}398$ & $34{,}741$ / $30{,}469$ \\
+$(12, 6)$ & $177{,}899{,}535$ & $177{,}899{,}541$ & $177{,}180{,}255$ & $14{,}129$ / $8{,}206$ & $733{,}415$ / $727{,}492$ \\
+$(12, 7)$ & $176{,}355{,}775$ & $176{,}355{,}781$ & $176{,}583{,}097$ & $367{,}452$ / $355{,}004$ & $140{,}136$ / $127{,}688$ \\
+$(12, 8)$ & $176{,}119{,}050$ & $176{,}119{,}056$ & $176{,}696{,}737$ & $604{,}177$ / $591{,}729$ & $26{,}496$ / $14{,}048$ \\
+$(12, 9)$ & $176{,}103{,}864$ & $176{,}103{,}870$ & $176{,}700{,}224$ & $619{,}363$ / $606{,}915$ & $23{,}009$ / $10{,}561$ \\
+$(12, 10)$ & $176{,}103{,}429$ & $176{,}103{,}435$ & $176{,}700{,}264$ & $619{,}798$ / $607{,}350$ & $22{,}969$ / $10{,}521$ \\
+$(12, 11)$ & $176{,}103{,}424$ & $176{,}103{,}430$ & $176{,}700{,}264$ & $619{,}803$ / $607{,}355$ & $22{,}969$ / $10{,}521$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Brackets of $\mathrm{frac}(R_{\mathrm{trunc}}/T)$ from $1024$-bit recovery, distance bounds to $\mathbb{Z}$, and checksums of $R_{\mathrm{trunc}}$ and of the diagnostic residue $q_{0,\mathrm{trunc}}$ modulo $10^9+7$.}
+\label{tab:brackets}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+Pair $(n,k)$ & Modulus & Bracket & Distance & $R_{\mathrm{trunc}}$ & $q_{0,\mathrm{trunc}}$ \\
+\midrule
+$(11, 4)$ & $T_2$ & $(0.5080, 0.5081)$ & $> 2^{-2}$ & $893306067$ & $591553361$ \\
+$(11, 4)$ & $T_1$ & $(0.9373, 0.9374)$ & $> 2^{-4}$ & $33759167$ & $531715129$ \\
+$(12, 6)$ & $T_{*,6}$ & $(0.3943, 0.3944)$ & $> 2^{-2}$ & $536985324$ & $668064931$ \\
+$(12, 6)$ & $T_{*,6}'$ & $(0.1013, 0.1014)$ & $> 2^{-4}$ & $303038866$ & $389643751$ \\
+$(12, 7)$ & $T_*$ & $(0.7831, 0.7832)$ & $> 2^{-3}$ & $474889228$ & $838288367$ \\
+$(12, 7)$ & $T_*'$ & $(0.0041, 0.0042)$ & $> 2^{-8}$ & $160266692$ & $737119107$ \\
+$(12, 8)$ & $T_*$ & $(0.8204, 0.8205)$ & $> 2^{-3}$ & $861041871$ & $660673973$ \\
+$(12, 8)$ & $T_*'$ & $(0.7497, 0.7498)$ & $> 2^{-2}$ & $428982629$ & $363501905$ \\
+$(12, 9)$ & $T_*$ & $(0.4250, 0.4251)$ & $> 2^{-2}$ & $782189337$ & $189171683$ \\
+$(12, 9)$ & $T_*'$ & $(0.8266, 0.8267)$ & $> 2^{-3}$ & $867445976$ & $569889225$ \\
+$(12, 10)$ & $T_*$ & $(0.7374, 0.7375)$ & $> 2^{-2}$ & $404883264$ & $460468575$ \\
+$(12, 10)$ & $T_*'$ & $(0.4907, 0.4908)$ & $> 2^{-2}$ & $818453158$ & $433375358$ \\
+$(12, 11)$ & $T_*$ & $(0.9069, 0.9070)$ & $> 2^{-4}$ & $355472420$ & $342914800$ \\
+$(12, 11)$ & $T_*'$ & $(0.4880, 0.4881)$ & $> 2^{-2}$ & $520756593$ & $960231448$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{Arity Twelve at Width Two}\label{subsec:n12-k2}
+
+For $(12,2)$, the direct quotient ceiling exceeds $11.6$ million bits (Table~\ref{tab:feasibility}), while $11 \mid M'(12,2)$ permits a direct cyclic reduction using the following general cancellation identity.
+
+\begin{lemma}[Complementary-layer cancellation]\label{lem:comp-layer-cancel}
+Let $p$ be a prime, let $n \ge 4$ and $2 \le s < n/2$ be integers, and let $G$ be a finite $p$-group acting on $[n]$. Fix integers $a_m$ with $w_m = a_m - 1$, and assume $a_{n-s} + a_s - 1 \equiv 0 \pmod{p}$. Let $\mathcal{A}$ be a pairwise cross-intersecting collection of self-intersecting $G$-orbits of subsets of $[n]$ of sizes in $\{2, \dots, s - 1\}$. Let $\mathcal{O}_s$ be the set of all $G$-orbits of $s$-subsets, let $\mathcal{B}_s(\mathcal{A}) \subseteq \mathcal{O}_s$ consist of those orbits containing a member of $\bigcup \mathcal{A}$, and let $V_{\mathcal{A}} \subseteq \mathcal{O}_s \setminus \mathcal{B}_s(\mathcal{A})$ consist of the remaining self-intersecting orbits that cross-intersect every orbit in $\mathcal{A}$. Define the conflict graph $G_{\mathcal{A}}$ on $V_{\mathcal{A}}$ by joining two distinct orbits when some pair of their members is disjoint, and write $I(G_{\mathcal{A}}, -1) = \sum_{J \subseteq V_{\mathcal{A}}\ \mathrm{indep.}} (-1)^{|J|}$ (with $0^0 = 1$). Then the sum of the weights $\prod_{X \in \mathcal{E}} w_{|X|}$ over all $G$-fixed collections $\mathcal{E}$ of subsets of sizes in $\{s, n - s\}$ such that $(\bigcup \mathcal{A}) \cup \mathcal{E}$ is intersecting equals
+\begin{equation}\label{eq:comp-layer-cancel}
+  a_s^{|\mathcal{B}_s(\mathcal{A})|}\, a_{n-s}^{|\mathcal{O}_s| - |\mathcal{B}_s(\mathcal{A})|}\, I(G_{\mathcal{A}}, -1) \pmod{p}.
+\end{equation}
+In particular, whenever $G_{\mathcal{A}}$ has an isolated vertex, the sum~\eqref{eq:comp-layer-cancel} vanishes modulo $p$.
+\end{lemma}
+
+\begin{proof}
+Because $G$ is a $p$-group, every orbit $O \in \mathcal{O}_s$ and its complementary orbit $\overline{O} = \{[n] \setminus X : X \in O\}$ of $(n - s)$-subsets have size a power of $p$, so $w_s^{|O|} \equiv w_s$ and $w_{n-s}^{|\overline{O}|} \equiv w_{n-s} \pmod{p}$. Since $n - s > n/2$, any two $(n - s)$-subsets intersect, and for a compatible selection $\mathcal{J}$ of $s$-orbits, an upper orbit $\overline{O}$ meets every member of $(\bigcup \mathcal{A}) \cup (\bigcup \mathcal{J})$ if and only if $O \notin \mathcal{B}_s(\mathcal{A})$ and $O \notin \mathcal{J}$. Every $O \in \mathcal{B}_s(\mathcal{A})$ consists of supersets of translates of a member of $\bigcup \mathcal{A}$, so it is self-intersecting and cross-intersects $\mathcal{A}$ and every orbit in $V_{\mathcal{A}}$, while $\overline{O}$ is blocked. Thus $O$ may be included or omitted independently, giving $1 + w_s = a_s$. Every $O \in \mathcal{O}_s \setminus (\mathcal{B}_s(\mathcal{A}) \cup V_{\mathcal{A}})$ cannot enter $\mathcal{J}$ and leaves $\overline{O}$ free, giving $1 + w_{n-s} = a_{n-s}$. Finally, a subset $J \subseteq V_{\mathcal{A}}$ may be chosen alongside $\mathcal{A}$ exactly when $J$ is independent in $G_{\mathcal{A}}$. Each $O \in J$ contributes $w_s$ and blocks $\overline{O}$, while each $O \in V_{\mathcal{A}} \setminus J$ leaves $\overline{O}$ free and contributes $a_{n-s}$. Because $w_s = a_s - 1 \equiv -a_{n-s} \pmod{p}$, we obtain $w_s^{|J|} a_{n-s}^{|V_{\mathcal{A}}| - |J|} \equiv (-1)^{|J|} a_{n-s}^{|V_{\mathcal{A}}|} \pmod{p}$. Summing over all independent $J \subseteq V_{\mathcal{A}}$ and multiplying by the factors from the other two parts gives~\eqref{eq:comp-layer-cancel}. For any vertex $v$ of a graph $H$, partitioning independent sets by whether they contain $v$ gives $I(H, -1) = I(H - v, -1) - I(H - N[v], -1)$, which is $0$ when $v$ is isolated ($N[v] = \{v\}$).
+\end{proof}
+
+\begin{theorem}[Non-integrality of $D_{12}(2)$]\label{thm:n12-k2}
+For $(n,k) = (12,2)$, one has $\gcd(A(2,11), 12) = 3$, $v_{11}(M'(12,2)) = 1$, and $\Delta(12,2) \equiv 10 \pmod{11}$. Consequently $D_{12}(2) \notin \mathbb{Z}$.
+\end{theorem}
+
+\begin{proof}
+At $k = 2$, formula~\eqref{eq:Akm-def} gives $a_m = 3^{2^{m-1}} 5^{(2^{m-1} - 1) 2^{m-2}}$. Reducing modulo $11$ yields $(a_2, \dots, a_{11}) \equiv (1, 9, 9, 3, 1, 9, 9, 3, 1, 9) \pmod{11}$, so $w_2 \equiv w_6 \equiv w_{10} \equiv 0$, $w_3 \equiv w_4 \equiv 8$, $w_5 \equiv 2$, and $a_7 + w_5 \equiv 9 + 2 \equiv 0 \pmod{11}$. Modulo $121$, one has $a_{11} \equiv 9$ and $a_{11} + 24 \equiv 33 \pmod{121}$. Since $\gcd(a_{11}, 12) = 3$, it follows that $M'(12,2) = (a_{11} + 24)/3 \equiv 11 \pmod{121}$, so $11 \mid M'(12,2)$ with $v_{11}(M'(12,2)) = 1$. The active-state product satisfies $d_{\mathrm{act}}(12,2) = \prod_{m=2}^{10} a_m^{\binom{11}{m-1}} \equiv 4 \pmod{11}$.
+
+Identify $[12]$ with $(\mathbb{Z}/11\mathbb{Z}) \sqcup \{\infty\}$, and let $G = C_{11}$ rotate $\mathbb{Z}/11\mathbb{Z}$ while fixing $\infty$. Intersecting families not fixed by $G$ partition into orbits of size $11$ and cancel modulo $11$. Every subset $X \subseteq [12]$ with $2 \le |X| \le 10$ satisfies $1 \le |X \cap (\mathbb{Z}/11\mathbb{Z})| \le 10$, so every subset orbit in layers $2$ through $10$ has size $11$ and weight $w_m^{11} \equiv w_m \pmod{11}$. Since $w_2 \equiv w_6 \equiv w_{10} \equiv 0 \pmod{11}$, every surviving $G$-fixed family uses only layers $3, 4, 5, 7, 8, 9$. Direct enumeration of the $G$-orbits in layers $3, 4, 5$ gives Table~\ref{tab:n12-k2-orbits}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Orbit counts under the $11$-cycle $C_{11}$ acting on $(\mathbb{Z}/11\mathbb{Z}) \sqcup \{\infty\}$ in Theorem~\ref{thm:n12-k2}.}
+\label{tab:n12-k2-orbits}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Layer $m$ & All orbits & Self-intersecting & Through $\infty$ & Avoiding $\infty$ \\
+\midrule
+$3$ & $20$ & $5$ & $5$ & $0$ \\
+$4$ & $45$ & $25$ & $15$ & $10$ \\
+$5$ & $72$ & $67$ & $30$ & $37$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fix a pairwise cross-intersecting collection $\mathcal{A}$ of self-intersecting orbits in layers $3$ and $4$. The $5 + 15 = 20$ such orbits through $\infty$ all contain $\infty$ and are pairwise compatible, giving $2^{20} = 1{,}048{,}576$ collections. Exhaustive pairwise testing shows that each of the $10$ self-intersecting $4$-orbits avoiding $\infty$ conflicts with all $20$ orbits through $\infty$ and with every other orbit among the $10$, contributing only $10$ singleton collections, for $1{,}048{,}586$ admissible $\mathcal{A}$ in total. Let $b_j(\mathcal{A})$ count the $j$-orbits containing a member of $\bigcup \mathcal{A}$ for $j \in \{3, 4, 5\}$ (no non-self-intersecting $4$- or $5$-orbit contains a self-intersecting set). Because subsets of size $8$ or $9$ meet every subset of size at least $5$, layers $9$ and $8$ contribute $a_9^{20 - b_3(\mathcal{A})} a_8^{45 - b_4(\mathcal{A})} \equiv 3^{20 - b_3(\mathcal{A})} 9^{45 - b_4(\mathcal{A})} \pmod{11}$ independently of layers $5$ and $7$. Applying Lemma~\ref{lem:comp-layer-cancel} with $p = 11$ and $s = 5$ (where $w_6 \equiv 0$ and $|\mathcal{O}_5| = 72$), the exact contribution of $\mathcal{A}$ to $d_{\mathrm{inact}}(12,2) \bmod 11$ is
+\begin{equation}\label{eq:n12-k2-term}
+  8^{|\mathcal{A}|}\, 3^{20 - b_3(\mathcal{A}) + b_5(\mathcal{A})}\, 9^{117 - b_4(\mathcal{A}) - b_5(\mathcal{A})}\, I(G_{\mathcal{A}}, -1) \pmod{11}.
+\end{equation}
+
+We evaluate the sum of~\eqref{eq:n12-k2-term} by two independent methods. In Method~A, applying the deletion--neighborhood recurrence for $I(G_{\mathcal{A}}, -1)$ (dropping graphs with an isolated vertex) gives $955{,}908$ nonzero evaluations summing to $6 \pmod{11}$ over the $1{,}048{,}576$ collections through $\infty$, and $10$ nonzero evaluations summing to $8 \pmod{11}$ over the $10$ singleton $4$-orbits avoiding $\infty$, a total of $955{,}918$ nonzero evaluations and $d_{\mathrm{inact}}(12,2) \equiv 6 + 8 \equiv 3 \pmod{11}$. In Method~B (centered-orbit cancellation), we instead enumerate all compatible selections of lower orbits outside the $30$ self-intersecting $5$-orbits through $\infty$. Because those $30$ orbits are mutually compatible, any eligible centered $5$-orbit not contained in the upper shadow of the selection leaves an unconstrained pair contributing $a_7 + w_5 \equiv 0 \pmod{11}$, so only selections covering every eligible centered $5$-orbit survive. Grouping by the number $r \in \{0, \dots, 12\}$ of selected lower orbits avoiding $\infty$ produces the subtotals $(3, 0, 8, 4, 3, 5, 2, 10, 8, 7, 7, 5, 7) \pmod{11}$ (no selection with $r = 1$ survives), whose sum is again $3 \pmod{11}$.
+
+Therefore $\Delta(12,2) = d_{\mathrm{inact}}(12,2) - d_{\mathrm{act}}(12,2) \equiv 3 - 4 \equiv 10 \pmod{11}$. Since $11 \mid M'(12,2)$, we have $M'(12,2) \nmid \Delta(12,2)$ and hence $D_{12}(2) \notin \mathbb{Z}$.
+\end{proof}

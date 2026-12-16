@@ -1,0 +1,521 @@
+{
+  "schema_version": "2.0",
+  "non_materialization_compliant": true,
+  "homonym_firewall_aligned": true,
+  "elapsed_sec": 200.28,
+  "part1_k7_duality_and_labelled_mass": {
+    "per_s_table": [
+      {
+        "s": 0,
+        "v": 7,
+        "D3": 0,
+        "D4": 0,
+        "F5_cov": 0,
+        "rem_K5": 21,
+        "orbits_correct": 1044,
+        "R21_D3": 0,
+        "R21_D4": 0,
+        "R21_rem_K5": 21,
+        "orbits_R21": 1044,
+        "coincides_with_R21": true
+      },
+      {
+        "s": 1,
+        "v": 6,
+        "D3": 20,
+        "D4": 15,
+        "F5_cov": 6,
+        "rem_K5": 15,
+        "orbits_correct": 156,
+        "R21_D3": 15,
+        "R21_D4": 20,
+        "R21_rem_K5": 6,
+        "orbits_R21": 7,
+        "coincides_with_R21": false
+      },
+      {
+        "s": 2,
+        "v": 5,
+        "D3": 30,
+        "D4": 25,
+        "F5_cov": 11,
+        "rem_K5": 10,
+        "orbits_correct": 34,
+        "R21_D3": 25,
+        "R21_D4": 30,
+        "R21_rem_K5": 1,
+        "orbits_R21": 2,
+        "coincides_with_R21": false
+      },
+      {
+        "s": 3,
+        "v": 4,
+        "D3": 34,
+        "D4": 31,
+        "F5_cov": 15,
+        "rem_K5": 6,
+        "orbits_correct": 11,
+        "R21_D3": 31,
+        "R21_D4": 34,
+        "R21_rem_K5": 0,
+        "orbits_R21": 1,
+        "coincides_with_R21": false
+      },
+      {
+        "s": 4,
+        "v": 3,
+        "D3": 35,
+        "D4": 34,
+        "F5_cov": 18,
+        "rem_K5": 3,
+        "orbits_correct": 4,
+        "R21_D3": 34,
+        "R21_D4": 35,
+        "R21_rem_K5": 0,
+        "orbits_R21": 1,
+        "coincides_with_R21": false
+      },
+      {
+        "s": 5,
+        "v": 2,
+        "D3": 35,
+        "D4": 35,
+        "F5_cov": 20,
+        "rem_K5": 1,
+        "orbits_correct": 2,
+        "R21_D3": 35,
+        "R21_D4": 35,
+        "R21_rem_K5": 0,
+        "orbits_R21": 1,
+        "coincides_with_R21": false
+      },
+      {
+        "s": 6,
+        "v": 1,
+        "D3": 35,
+        "D4": 35,
+        "F5_cov": 21,
+        "rem_K5": 0,
+        "orbits_correct": 1,
+        "R21_D3": 35,
+        "R21_D4": 35,
+        "R21_rem_K5": 0,
+        "orbits_R21": 1,
+        "coincides_with_R21": true
+      },
+      {
+        "s": 7,
+        "v": 0,
+        "D3": 35,
+        "D4": 35,
+        "F5_cov": 21,
+        "rem_K5": 0,
+        "orbits_correct": 1,
+        "R21_D3": 35,
+        "R21_D4": 35,
+        "R21_rem_K5": 0,
+        "orbits_R21": 1,
+        "coincides_with_R21": true
+      }
+    ],
+    "s1_counts_on_12": {
+      "D3": 20,
+      "D4": 15,
+      "opt_in_4": 15,
+      "opt_in_5": 20,
+      "F5_cov": 6,
+      "opt_out_6": 15,
+      "shadow_6": 447
+    },
+    "total_subcases_correct": 1254,
+    "total_subcases_R21": 1059,
+    "labelled_mass_correct": [
+      2350602,
+      1
+    ],
+    "labelled_mass_R21": [
+      2097741,
+      1
+    ],
+    "affected_s_range": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "s6_coincides_F9_confirmed": true
+  },
+  "part2_ground_set_crosschecks": {
+    "prime_modulus": "2^61 - 1 = 2305843009213693951",
+    "n12_literal_subset_bruteforce_small_H": [
+      {
+        "graph": "K_4",
+        "random_points_mod_P61": 5,
+        "exact_match": true
+      },
+      {
+        "graph": "K_5",
+        "random_points_mod_P61": 5,
+        "exact_match": true
+      }
+    ],
+    "n12_k7_shared_poly_equals_d0_d1_unpruned": true,
+    "n12_r3_k7_plus_d_ground_set_checks": [
+      {
+        "d": 0,
+        "m": 21,
+        "cap_e8": 15,
+        "random_points_mod_P61": 5,
+        "exact_match": true
+      },
+      {
+        "d": 1,
+        "m": 22,
+        "cap_e8": 15,
+        "random_points_mod_P61": 5,
+        "exact_match": true
+      },
+      {
+        "d": 2,
+        "m": 23,
+        "cap_e8": 15,
+        "random_points_mod_P61": 5,
+        "exact_match": true
+      },
+      {
+        "d": 3,
+        "m": 24,
+        "cap_e8": 15,
+        "random_points_mod_P61": 5,
+        "exact_match": true
+      },
+      {
+        "d": 4,
+        "m": 25,
+        "cap_e8": 15,
+        "random_points_mod_P61": 5,
+        "exact_match": true
+      },
+      {
+        "d": 5,
+        "m": 26,
+        "cap_e8": 19,
+        "random_points_mod_P61": 5,
+        "exact_match": true
+      }
+    ],
+    "n12_s7_averaging_unpruned_checks_d0_to_d4": [
+      {
+        "d": 0,
+        "total_Z_configs": 2097152,
+        "distinct_d3_d4_pairs": 60,
+        "exact_match": true
+      },
+      {
+        "d": 1,
+        "total_Z_configs": 2097152,
+        "distinct_d3_d4_pairs": 60,
+        "exact_match": true
+      },
+      {
+        "d": 2,
+        "total_Z_configs": 2097152,
+        "distinct_d3_d4_pairs": 60,
+        "exact_match": true
+      },
+      {
+        "d": 3,
+        "total_Z_configs": 2097152,
+        "distinct_d3_d4_pairs": 60,
+        "exact_match": true
+      },
+      {
+        "d": 4,
+        "total_Z_configs": 4194304,
+        "distinct_d3_d4_pairs": 136,
+        "exact_match": true
+      }
+    ],
+    "d3_7cnt_35_shortcut_audit": {
+      "n12_k6_d3_cap58_exact": true,
+      "n12_k6_d4_cap39_exact": true,
+      "n11_k4_d3_lim36_exact": true,
+      "n11_k4_d4_lim27_skipped_lt_35": true,
+      "n12_k5_d4_cap73_diverges_C4_warning_confirmed": true
+    },
+    "n11_r2_k8_actual_caps_exact_match": {
+      "s_caps": [
+        -1,
+        8,
+        17,
+        27,
+        37,
+        46,
+        56,
+        65,
+        75
+      ],
+      "s1_s2_s3_vanish_on_ground_set": true,
+      "random_points_mod_P61": 5,
+      "exact_match": true
+    },
+    "n11_r2_k8_minus_e_actual_caps_exact_match": {
+      "s_caps": [
+        7,
+        17,
+        27
+      ],
+      "random_points_mod_P61": 5,
+      "exact_match": true
+    },
+    "n11_r2_k7_plus_d_ground_set_checks": [
+      {
+        "d": 0,
+        "m": 21,
+        "lim0": 12,
+        "lim1": 75,
+        "random_points_mod_P61": 5,
+        "exact_match": true
+      },
+      {
+        "d": 1,
+        "m": 22,
+        "lim0": 12,
+        "lim1": 65,
+        "random_points_mod_P61": 5,
+        "exact_match": true
+      },
+      {
+        "d": 2,
+        "m": 23,
+        "lim0": 12,
+        "lim1": 55,
+        "random_points_mod_P61": 5,
+        "exact_match": true
+      },
+      {
+        "d": 3,
+        "m": 24,
+        "lim0": 12,
+        "lim1": 46,
+        "random_points_mod_P61": 5,
+        "exact_match": true
+      },
+      {
+        "d": 4,
+        "m": 25,
+        "lim0": 12,
+        "lim1": 36,
+        "random_points_mod_P61": 5,
+        "exact_match": true
+      },
+      {
+        "d": 5,
+        "m": 26,
+        "lim0": 17,
+        "lim1": 27,
+        "random_points_mod_P61": 5,
+        "exact_match": true
+      }
+    ]
+  },
+  "part3_theorem3a_noncancellation": {
+    "differing_monomial_count": 922,
+    "v11_of_w2": 1,
+    "conservative_gap_v8_minus_5v7_15v6_15v5": {
+      "3": 17171,
+      "11": 5135,
+      "13": 839
+    },
+    "leading_monomial_key": [
+      130,
+      20,
+      310,
+      1,
+      0,
+      0,
+      19,
+      15
+    ],
+    "class_reports": {
+      "(3,21)": {
+        "3": {
+          "min_vp": 46991677,
+          "second_vp": 47046293,
+          "strict_unique_leader": true,
+          "corrupts_T_star": true,
+          "corrupts_T_prime": true
+        },
+        "5": {
+          "min_vp": 2578334,
+          "second_vp": 2586519,
+          "strict_unique_leader": true,
+          "corrupts_T_star": false,
+          "corrupts_T_prime": false
+        },
+        "7": {
+          "min_vp": 14539940,
+          "second_vp": 14570852,
+          "strict_unique_leader": true,
+          "corrupts_T_star": false,
+          "corrupts_T_prime": false
+        },
+        "11": {
+          "min_vp": 13372750,
+          "second_vp": 13381150,
+          "strict_unique_leader": true,
+          "corrupts_T_star": true,
+          "corrupts_T_prime": true
+        },
+        "13": {
+          "min_vp": 3383604,
+          "second_vp": 3384668,
+          "strict_unique_leader": true,
+          "corrupts_T_star": true,
+          "corrupts_T_prime": true
+        }
+      },
+      "(3,22)": {
+        "3": {
+          "min_vp": 47491061,
+          "second_vp": 47545677,
+          "strict_unique_leader": true,
+          "corrupts_T_star": false,
+          "corrupts_T_prime": false
+        },
+        "5": {
+          "min_vp": 2612822,
+          "second_vp": 2621007,
+          "strict_unique_leader": true,
+          "corrupts_T_star": false,
+          "corrupts_T_prime": false
+        },
+        "7": {
+          "min_vp": 14733541,
+          "second_vp": 14764453,
+          "strict_unique_leader": true,
+          "corrupts_T_star": false,
+          "corrupts_T_prime": false
+        },
+        "11": {
+          "min_vp": 13483966,
+          "second_vp": 13492366,
+          "strict_unique_leader": true,
+          "corrupts_T_star": false,
+          "corrupts_T_prime": false
+        },
+        "13": {
+          "min_vp": 3404772,
+          "second_vp": 3405836,
+          "strict_unique_leader": true,
+          "corrupts_T_star": true,
+          "corrupts_T_prime": true
+        }
+      }
+    },
+    "affected_primes_proved_noncancelling": [
+      3,
+      11,
+      13
+    ],
+    "unaffected_primes_proved_zero": [
+      5,
+      7
+    ]
+  },
+  "part4_r21_readonly_audit": {
+    "r21_directory_readonly": "external-release21-v1.0.0",
+    "self_negated_mask_hits_total": 14,
+    "hits": [
+      {
+        "file": "src/attack_car_o03_n9_n10.py",
+        "line": 694,
+        "code": "tok = all((p & t) != p for p in ap)"
+      },
+      {
+        "file": "src/attack_car_o03_n9_n10.py",
+        "line": 695,
+        "code": "uok = all((p & u) != p for p in ap)"
+      },
+      {
+        "file": "src/attack_car_o03_n9_n10.py",
+        "line": 745,
+        "code": "surv_l4 = [v for v in l4_7 if all((p & v) != p for p in aes)]"
+      },
+      {
+        "file": "src/attack_car_o03_n9_n10.py",
+        "line": 747,
+        "code": "surv_l3 = [c for c in l3_7 if all((p & c) != p for p in aes)]"
+      },
+      {
+        "file": "src/attack_k13_32_and_n11.py",
+        "line": 1787,
+        "code": "sl4 = [v for v in l4_7 if all((p & v) != p for p in aes)]"
+      },
+      {
+        "file": "src/attack_k13_32_and_n11.py",
+        "line": 1789,
+        "code": "sl3 = [c for c in l3_7 if all((p & c) != p for p in aes)]"
+      },
+      {
+        "file": "src/attack_n9_k1.py",
+        "line": 1305,
+        "code": "surv_l4 = [v for v in l4_7 if all((p & v) != p for p in aes)]"
+      },
+      {
+        "file": "src/attack_n9_k1.py",
+        "line": 1307,
+        "code": "surv_l3 = [c for c in l3_7 if all((p & c) != p for p in aes)]"
+      },
+      {
+        "file": "src/general_car_o03_shifts.py",
+        "line": 436,
+        "code": "tok = all((p_e & t_s) != p_e for p_e in ap)"
+      },
+      {
+        "file": "src/general_car_o03_shifts.py",
+        "line": 437,
+        "code": "uok = all((p_e & u_s) != p_e for p_e in ap)"
+      },
+      {
+        "file": "src/general_car_o03_shifts.py",
+        "line": 489,
+        "code": "surv_l4 = [v for v in l4_7 if all((p_e & v) != p_e for p_e in aes)]"
+      },
+      {
+        "file": "src/general_car_o03_shifts.py",
+        "line": 491,
+        "code": "surv_l3 = [c_s for c_s in l3_7 if all((p_e & c_s) != p_e for p_e in aes)]"
+      },
+      {
+        "file": "src/n12_k11_ntt.rs",
+        "line": 2133,
+        "code": "if (c3 & v_mask) != c3 {"
+      },
+      {
+        "file": "src/n12_k11_ntt.rs",
+        "line": 2139,
+        "code": "if (c4 & v_mask) != c4 {"
+      }
+    ],
+    "inverted_containment_files": [
+      "src/n12_k11_ntt.rs"
+    ],
+    "r21_results_n12_k11_k7_subcases": 1059,
+    "r21_n11_k8_audit": {
+      "k8_or_k7_plus_d_enumerated_in_R21": false,
+      "reason": "R21 prove_n11_k5.py restricts r2=2 enumeration to b3_tot >= 15 (H <= 13 edges, no K_6/K_7/K_8); K_8 and K_7+d lie in the omitted sector killed purely by valuation 8*v_9 + 14*v_8 >= e_p. The r2=3, b3_tot=0 shortcut (lines 746-794) uses the correct containment direction.",
+      "evidence_lines": {
+        "prove_n11_k5.py:681": "orbs8_le13 = generate_graph_orbits(8, max_edges=13)",
+        "prove_n11_k5.py:731": "if r2 == 2 and b3_tot < 15:",
+        "prove_n11_k5.py:759": "cov1 = 6",
+        "prove_n11_k5.py:1037": "assert 8 * v[9][p] + 14 * v[8][p] >= ep",
+        "prove_n11_k5.py:1259": "assert 8 * v9 + 14 * v8 >= e_ev"
+      },
+      "r21_D11_k_ge_5_affected": false
+    },
+    "r21_D12_k_ge_11_original_certificate_affected": true,
+    "r21_D12_k_ge_11_recertified_in_waveE": true
+  }
+}

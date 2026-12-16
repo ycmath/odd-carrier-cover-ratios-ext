@@ -1,0 +1,78 @@
+{
+  "upload_type": "software",
+  "title": "Higher-Degree Quotient Certificates, Exceptional Cyclic Orbits, and Structural Obstructions for Odd Flat Carrier Cover Ratios (Companion Release 25)",
+  "version": "1.0.0",
+  "publication_date": "2026-12-16",
+  "creators": [
+    {
+      "name": "Yang, Won Chul",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0004-6447-2688"
+    }
+  ],
+  "description": "Companion Release 25 (v1.0.0) of the Dual-Rail Carrier Program advancing CAR-O03 (D_n(k) = fiber_n(k) / |L(n, k)| not in Z, aligned (n, k) <-> O_{k,n}). Continues Release 21 v1.0.1 (10.5281/zenodo.25284190; concept DOI 10.5281/zenodo.25221839; superseding v1.0.0 10.5281/zenodo.25221840), which officially published the K_7 containment-inversion erratum and re-certification of D_{12}(k) not in Z for all k >= 11. Companion Release 25 establishes seven newly closed finite pairs—(11, 4), (12, 2), and (12, 6..10), cutting the n <= 12 open frontier from 16 to 9—together with higher-degree and degree-independent quotient criteria, exceptional cyclic-orbit families, and sharp structural obstructions: (1) Theorem 1 (Generalized Degree-d Truncated Shifted-Fraction Criterion with explicit signed-sum guard c^d q_max + c^{d-1} |S_small| < 2^{-1000} T, odd-T strict half-bound test, and hybrid-degree CRT gluing, plus the degree-independent criterion Proposition 2.5 (R = S_big - B (M')^{-1} Z mod T for gcd(M', T) = 1)); (2) Theorem 2 (D_{11}(4) not in Z, closing n = 11 for all k >= 4, via degree-4 hybrid-degree nested moduli T_1 | T_2 | B^4 over {3, 5, 7} with true lower-modulus safety margins of +30,469 bits tail and +77,398 bits q-side); (3) Theorem 3 (D_{12}(6), D_{12}(7), D_{12}(8), D_{12}(9), D_{12}(10) not in Z, closing n = 12 for all k >= 6, via dual-modulus 3-prime Montgomery NTT over {3, 5, 7, 11, 13}, plus a cross-version consistency replay on k = 11 sharing ~93.1% of source lines with Release 21, exact 1,254-subcase K_7 duality with labeled mass 2,350,602 + 1, non-cancellation proof, literal ground-set cross-checks, and 18/18 independent p = 5 nested red-sum checksum matches); (4) Theorem 4 (D_{12}(2) not in Z via 11-cycle orbit reduction on Z_11 union {inf} and Lemma 3.2 complementary-layer cancellation, Delta(12, 2) = 10 mod 11, verified by two independent methods); (5) Theorem 5(A), (B), and (C) (Shadow-Duality IE with Mobius kernel correction and down-set IE, sharp (10, 1) obstruction thresholds i >= 8 for two-channel and i >= 10 for arbitrary moduli T > Q, and strictly stronger (10, 2) mixed moduli T_new = 3^{5712} * 5^{171426} [cutoff 15,966] and T_direct = 3^{6000} * 5^{171228} [cutoff 16,164]); (6) Theorem 6 (Subgroup Completeness Theorem over arbitrary commutative rings and S-invariant submodules, with exact Vandermonde shift order 2^{a + floor(log_2(h - 1))}); (7) Theorem 7 (p = 17 exceptional cyclic orbits among 364 5-subset orbits of Z_17, proving density 16/289 non-integrality for each of k in {2, 3}, including D_{25 + 1156j}(2) and D_{25 + 9248j}(3) not in Z for all j >= 0); and (8) a verified (12, 5) degree-4 feasibility blueprint (roadmap only; no residues computed). Enforces the Homonym Firewall and strict isolated-block non-materialization (0 <= m <= 8), while documenting folded prime-power NTT channel sizes, the certificate replay trust boundary, and byte-identical Rust provenance. Open n <= 12 remainder (9 pairs): (10, 1..2), (11, 1..3), (12, 1), (12, 3..5). Dual-licensed: Apache-2.0 for code, Rust engines, and JSON certificates (LICENSE); CC BY 4.0 for manuscript and prose (LICENSE-text).",
+  "license": "apache-2.0",
+  "notes": "Companion Release 25 (v1.0.0) of the Dual-Rail Carrier Program (Releases 22-24 cover separate questions). Continues Release 21 v1.0.1 (ycmath/odd-carrier-cover-ratios commit 0196f6b, Zenodo version DOI 10.5281/zenodo.25284190, concept DOI 10.5281/zenodo.25221839), which officially published the K_7 erratum and D_{12}(k >= 11) re-certification superseding v1.0.0 (10.5281/zenodo.25221840). Also references Release 20 (ycmath/odd-carrier-all-strata-assembly at commit 0bea9a9, expanded Section-6 edition, DOI pending Zenodo mint; prior v1.0.0 R-#15 snapshot 10.5281/zenodo.25179277, concept DOI 10.5281/zenodo.25179276), R-#13 (10.5281/zenodo.21887403), and R-#14 (10.5281/zenodo.22069704). The three Rust engines (src/n11_k4_ntt.rs, src/n12_k6_ntt.rs, src/n12_k7_to_k10_ntt.rs) are preserved byte-identical to their frozen certificate rust_source_sha256 bindings and must be compiled with rustc -O (release mode) due to benign boundary-class usize wrapping (0 * usize::MAX / 2 = 0) at r = 11, m = 0 (n = 12) and r = 10, m = 0 (n = 11). Dual-licensed: Apache-2.0 (LICENSE) for code and JSON data; CC BY 4.0 (LICENSE-text) for manuscript and prose.",
+  "keywords": [
+    "odd flat carriers",
+    "CAR-O03",
+    "diffuse ratio",
+    "combinatorics",
+    "Kneser graphs",
+    "quotient-modulus certificates",
+    "number-theoretic transform",
+    "exceptional cyclic orbits",
+    "Kruskal-Katona theorem",
+    "exact verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25284190",
+      "relation": "continues",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25221839",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25221840",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/ycmath/odd-carrier-all-strata-assembly/tree/0bea9a9",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25179277",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25179276",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.21887403",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.22069704",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    }
+  ]
+}
